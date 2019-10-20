@@ -1,6 +1,39 @@
-<form action="">
-    <input type="text" name="fullname" placeholder="Fullname">
-    <input type="text" name="phone" id="" placeholder="phone">
-    <input type="text" name="email" id="" placeholder="Email">
+{% with mensajes = get_flashed_messages() %}
+{% if mensajes %}
+{% for msj in mensajes %}
+<p>{{msj}}</p>
+{% endfor %}
+{% endif %}
+{% endwith %}
+<form action="/add_cliente" method="POST">
+    <input type="text" name="cedula" placeholder="Cedula">
+    <input type="text" name="nombre" id="" placeholder="Nombre Completo">
+    <input type="text" name="telefono" id="" placeholder="Telefono">
     <button type="submit">Guardar</button>
 </form>
+
+
+<table>
+
+    <thead>
+        <tr>
+            <td>Cedula</td>
+            <td>Nombre</td>
+            <td>Telefono</td>
+            <td>Operaciones</td>
+        </tr>
+    </thead>
+    <tbody>
+        {% for client in clientes %}
+        <tr>
+            <td>{{ client.0 }}</td>
+            <td>{{ client.1 }}</td>
+            <td>{{ client.2 }}</td>
+            <td> 
+                <a href="/edit_cliente/{{ client.0 }}">Editar</a> 
+                <a href="/delete_cliente/{{ client.0 }}">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
