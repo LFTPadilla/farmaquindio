@@ -7,7 +7,7 @@ app = Flask(__name__)
 #Configuracion de Conexion a BD
 app.config['MYSQL_HOST'] = 'localhost'
 app.config['MYSQL_USER'] = 'root'
-app.config['MYSQL_PASSWORD'] = ''
+app.config['MYSQL_PASSWORD'] = 'root'
 app.config['MYSQL_DB'] = 'farmaquindiodb'
 mysql = MySQL(app)
 
@@ -20,7 +20,6 @@ def Index():
     cur = mysql.connection.cursor()
     cur.execute('SELECT * FROM cliente')
     data = cur.fetchall()
-    
     return render_template('index.html',clientes=data);
 
 @app.route('/add_cliente',methods = ['POST'])
