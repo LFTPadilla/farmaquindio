@@ -675,3 +675,26 @@
 </body>
 
 </html>
+
+    <thead>
+        <tr>
+            <td>Cedula</td>
+            <td>Nombre</td>
+            <td>Telefono</td>
+            <td>Operaciones</td>
+        </tr>
+    </thead>
+    <tbody>
+        {% for client in clientes %}
+        <tr>
+            <td>{{ client.0 }}</td>
+            <td>{{ client.1 }}</td>
+            <td>{{ client.2 }}</td>
+            <td> 
+                <a href="/edit_cliente/{{ client.0 }}">Editar</a> 
+                <a href="/delete_cliente/{{ client.0 }}">Eliminar</a>
+                clientes        </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
