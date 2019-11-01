@@ -20,8 +20,12 @@ def Index():
     cur = mysql.connection.cursor()
     cur.execute('SELECT * FROM cliente')
     data = cur.fetchall()
-    
-    return render_template('index.html',clientes=data);
+    return render_template('index.html',clientes=data)
+
+@app.route('/404')
+def paginaDesconocida():
+
+    return render_template('404.html');
 
 @app.route('/add_cliente',methods = ['POST'])
 def add_cliente():
