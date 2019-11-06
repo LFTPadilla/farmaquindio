@@ -1,13 +1,13 @@
 from flask import Flask, render_template, request, redirect,url_for, flash
 from flask_mysqldb import MySQL
 
-app = Flask(__name__)
+app = Flask(__name__,static_url_path='')
 
 
 #Configuracion de Conexion a BD
 app.config['MYSQL_HOST'] = 'localhost'
 app.config['MYSQL_USER'] = 'root'
-app.config['MYSQL_PASSWORD'] = 'root'
+app.config['MYSQL_PASSWORD'] = ''
 app.config['MYSQL_DB'] = 'farmaquindiodb'
 mysql = MySQL(app)
 
@@ -15,17 +15,23 @@ mysql = MySQL(app)
 #Settings
 app.secret_key = 'mysecretkey'
 
+
 @app.route('/')
-def Index():
+def inicio():
+    return render_template('inicio.html')
+
+@app.route('/<pag>')
+def pag404(pag):
+    return render_template('404.html',direccion=pag)
+
+
+@app.route('/clientes')
+def clientes():
     cur = mysql.connection.cursor()
     cur.execute('SELECT * FROM cliente')
     data = cur.fetchall()
-    return render_template('index.html',clientes=data)
+    return render_template('clientes.html',clientes=data)
 
-@app.route('/404')
-def paginaDesconocida():
-
-    return render_template('404.html');
 
 @app.route('/add_cliente',methods = ['POST'])
 def add_cliente():
@@ -40,6 +46,7 @@ def add_cliente():
         flash('Cliente agregado exitosamente')
         return redirect(url_for('Index'))
         
+
 
 @app.route('/edit_cliente/<id>')
 def edit_cliente(id):
