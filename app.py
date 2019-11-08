@@ -1,18 +1,19 @@
-from flask import Flask, render_template, request, redirect,url_for, flash
+from flask import Flask, render_template, request, redirect, url_for, flash
 from flask_mysqldb import MySQL
 
-app = Flask(__name__,static_url_path='')
+app = Flask(__name__, static_url_path='')
 
 
-#Configuracion de Conexion a BD
+# Configuracion de Conexion a BD
 app.config['MYSQL_HOST'] = 'localhost'
 app.config['MYSQL_USER'] = 'root'
-app.config['MYSQL_PASSWORD'] = ''
+app.config['MYSQL_PASSWORD'] = 'root'
+app.config['MYSQL_PORT'] = 3308
 app.config['MYSQL_DB'] = 'farmaquindiodb'
 mysql = MySQL(app)
 
 
-#Settings
+# Settings
 app.secret_key = 'mysecretkey'
 
 
@@ -20,55 +21,46 @@ app.secret_key = 'mysecretkey'
 def inicio():
     return render_template('inicio.html')
 
+
 @app.route('/<pag>')
 def pag404(pag):
-    return render_template('404.html',direccion=pag)
+    return render_template('404.html', direccion=pag)
 
+
+# clientes
 
 @app.route('/clientes')
 def clientes():
+    print("entro")
     cur = mysql.connection.cursor()
-    cur.execute('SELECT * FROM cliente')
+    print("segundo")
+    cur.execute('SELECT * FROM Cliente')
     data = cur.fetchall()
-    return render_template('clientes.html',clientes=data)
+    print(data)
+    return render_template('clientes.html', clientes=data)
 
 
-@app.route('/add_cliente',methods = ['POST'])
+@app.route('/add_cliente', methods=['POST'])
 def add_cliente():
     if request.method == 'POST':
         cedula = request.form['cedula']
         nombre = request.form['nombre']
         telefono = request.form['telefono']
         cur = mysql.connection.cursor()
-        cur.execute('INSERT INTO cliente (cedula,nombre,telefono) VALUES (%s,%s,%s)',(cedula,nombre,telefono))
+        cur.execute('INSERT INTO Cliente (cedula,nombre,telefono) VALUES (%s,%s,%s)',
+                    (cedula, nombre, telefono))
         mysql.connection.commit()
 
         flash('Cliente agregado exitosamente')
         return redirect(url_for('Index'))
-        
 
 
 @app.route('/edit_cliente/<id>')
 def edit_cliente(id):
     cur = mysql.connection.cursor()
-    cur.execute('SELECT * FROM cliente WHERE cedula = {0}'.format(id))
+    cur.execute('SELECT * FROM Cliente WHERE cedula = {0}'.format(id))
     data = cur.fetchall()
-    return render_template('edit-cliente.html',client=data[0])
-
-
-@app.route('/update/<id>',methods = ['POST'])
-def update_cliente(id):
-    if request.method == 'POST':
-        #cedula = request.form['cedula']
-        #if cedula == id:
-        nombre = request.form['nombre']
-        telefono = request.form['telefono']
-        cur = mysql.connection.cursor()
-        cur.execute('UPDATE cliente SET nombre = %s, telefono = %s WHERE cedula = %s',(nombre,telefono,id))
-        mysql.connection.commit()
-
-        flash('Cliente actualizado exitosamente')
-        return redirect(url_for('Index'))
+    return render_template('edit-cliente.html', client=data[0])
 
 
 @app.route('/delete_cliente/<string:id>')
@@ -76,9 +68,57 @@ def delete_cliente(id):
     cur = mysql.connection.cursor()
     cur.execute('DELETE FROM cliente WHERE cedula = {0}'.format(id))
     mysql.connection.commit()
-    flash("Contacto removido",id)
+    flash("Contacto removido", id)
     return redirect(url_for('Index'))
 
 
+@app.route('/update/<id>', methods=['POST'])
+def update_cliente(id):
+    if request.method == 'POST':
+        #cedula = request.form['cedula']
+        # if cedula == id:
+        nombre = request.form['nombre']
+        telefono = request.form['telefono']
+        cur = mysql.connection.cursor()
+        cur.execute(
+            'UPDATE Cliente SET nombre = %s,  WHERE cedula = %s', (nombre, telefono, id))
+        mysql.connection.commit()
+
+        flash('Cliente actualizado exitosamente')
+        return redirect(url_for('Index'))
+
+
+# laboratorios
+
+@app.route('/laboratorios')
+def laboratorios():
+    print("entro laboratorios")
+
+
+@app.route('/add_laboratorio', methods=['POST'])
+def add_laboratorio():
+    if request.method == 'POST':
+        print("entro add laboratorio")
+        idLaboratorio = request.form['idLaboratorio']
+        nombre = request.form['nombre']
+        telefono = request.form['telefono']
+        cursor = mysql.connection.cursor()
+        cursor.execute('INSERT INTO Laboratorio (idLaboratorio, nombre, telefono) VALUES (%s, %s, %s)',
+                       (idLaboratorio, nombre, telefono))
+        mysql.connection.commit()
+
+        flash('Laboratorio agregado correctamente')
+        return redirect(url_for('Index'))
+
+
+@app.route('/edit_laboratorio/<string:id>')
+def edit_laboratorio(id):
+    print("entro edit lab")
+
+
+@app.route('/delete_laboratorio/<string:id>')
+def delete_laboratorio(id):
+    print("entro delete lab")
+
 if __name__ == '__main__':
-    app.run(port=3000,debug=True)
+    app.run(port=3000, debug=True)
