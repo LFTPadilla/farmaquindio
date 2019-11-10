@@ -42,6 +42,7 @@ def clientes():
 
 @app.route('/add_cliente', methods=['POST'])
 def add_cliente():
+    print("Esto es un cambio")
     if request.method == 'POST':
         cedula = request.form['cedula']
         nombre = request.form['nombre']
