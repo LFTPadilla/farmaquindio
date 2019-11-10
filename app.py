@@ -7,8 +7,8 @@ app = Flask(__name__, static_url_path='')
 # Configuracion de Conexion a BD
 app.config['MYSQL_HOST'] = 'localhost'
 app.config['MYSQL_USER'] = 'root'
-app.config['MYSQL_PASSWORD'] = 'root'
-app.config['MYSQL_PORT'] = 3308
+app.config['MYSQL_PASSWORD'] = ''
+app.config['MYSQL_PORT'] = 3306
 app.config['MYSQL_DB'] = 'farmaquindiodb'
 mysql = MySQL(app)
 
@@ -31,12 +31,9 @@ def pag404(pag):
 
 @app.route('/clientes')
 def clientes():
-    print("entro")
     cur = mysql.connection.cursor()
-    print("segundo")
-    cur.execute('SELECT * FROM Cliente')
+    cur.execute('SELECT * FROM Cliente ')
     data = cur.fetchall()
-    print(data)
     return render_template('clientes.html', clientes=data)
 
 
