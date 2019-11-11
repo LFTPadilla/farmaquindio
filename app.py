@@ -28,7 +28,6 @@ def pag404(pag):
 
 
 # clientes
-
 @app.route('/clientes')
 def clientes():
     cur = mysql.connection.cursor()
