@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, url_for, flash
+from flask import Flask, render_template, request, redirect, url_for, flash,Blueprint
 from flask_mysqldb import MySQL
 
 app = Flask(__name__, static_url_path='')
@@ -7,14 +7,17 @@ app = Flask(__name__, static_url_path='')
 # Configuracion de Conexion a BD
 app.config['MYSQL_HOST'] = 'localhost'
 app.config['MYSQL_USER'] = 'root'
-app.config['MYSQL_PASSWORD'] = ''
+app.config['MYSQL_PASSWORD'] = 'root'
 app.config['MYSQL_PORT'] = 3306
 app.config['MYSQL_DB'] = 'farmaquindiodb'
 mysql = MySQL(app)
 
-
-# Settings
 app.secret_key = 'mysecretkey'
+
+from cliente import cliente as cliente_blueprint
+
+app.register_blueprint(cliente_blueprint)
+
 
 
 @app.route('/')
@@ -27,13 +30,6 @@ def pag404(pag):
     return render_template('404.html', direccion=pag)
 
 
-# clientes
-@app.route('/clientes')
-def clientes():
-    cur = mysql.connection.cursor()
-    cur.execute('SELECT * FROM Cliente ')
-    data = cur.fetchall()
-    return render_template('clientes.html', clientes=data)
 
 
 @app.route('/add_cliente', methods=['POST'])
