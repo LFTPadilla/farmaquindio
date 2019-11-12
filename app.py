@@ -121,7 +121,7 @@ def delete_venta(id):
 
 
 # Detalle ventas
-@app.route('/Detalleventas')
+@app.route('/detalleventas')
 def detalle_ventas():
     cur = mysql.connection.cursor()
     cur.execute('SELECT * FROM detalleventa ')
