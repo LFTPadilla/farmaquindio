@@ -111,15 +111,46 @@ def edit_venta(id):
     data = cur.fetchall()
     return render_template('edit-venta.html', venta=data[0])
 
-
-@app.route('/delete_cliente/<string:id>')
-def delete_cliente(id):
+@app.route('/delete_venta/<string:id>')
+def delete_venta(id):
     cur = mysql.connection.cursor()
     cur.execute('DELETE FROM cliente WHERE cedula = {0}'.format(id))
     mysql.connection.commit()
     flash("Contacto removido", id)
     return redirect(url_for('Index'))
 
+
+# Detalle ventas
+@app.route('/Detalleventas')
+def detalle_ventas():
+    cur = mysql.connection.cursor()
+    cur.execute('SELECT * FROM detalleventa ')
+    data = cur.fetchall()
+    return render_template('detalleventas.html', detalleventas=data)
+
+
+@app.route('/add_detalleventa', methods=['POST'])
+def add_detalleventa():
+    
+    if request.method == 'POST':
+        venta = request.form['idventa']
+        fecha = request.form['fecha']
+        valor = request.form['valor']
+        cur = mysql.connection.cursor()
+        cur.execute('INSERT INTO venta (idventa,fecha,valor) VALUES (%s,%s,%s)',
+                    (idventa,fecha,valor))
+        mysql.connection.commit()
+
+        flash('Venta agregado exitosamente')
+        return redirect(url_for('Index'))
+
+
+@app.route('/edit_venta/<id>')
+def edit_detalle_venta(id):
+    cur = mysql.connection.cursor()
+    cur.execute('SELECT * FROM venta WHERE idventa = {0}'.format(id))
+    data = cur.fetchall()
+    return render_template('edit-venta.html', venta=data[0])
 
 # laboratorios
 

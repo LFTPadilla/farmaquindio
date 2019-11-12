@@ -6,35 +6,48 @@
 {% block contenido %}
 
 <!-- Page Heading -->
-<h1 class="h3 mb-2 text-gray-800">ventas</h1>
+<h1 class="h3 mb-2 text-gray-800">Ventas</h1>
 <p class="mb-4">Ventas registradas en la base de datos</p>
 
 <!-- DataTales Example -->
 <div class="card shadow mb-4">
   <div class="card-header py-3">
-    <h6 class="m-0 font-weight-bold text-primary">Listado</h6>
+    <h4 style="text-align:center;" class="m-0 font-weight-bold text-primary">Listado</h4>
+    <a style="float: right;" href="{{url_for('add_venta') }}" class="btn btn-success btn-circle">
+        <i class="fas fa-check"></i>
+      </a>
+    
   </div>
   <div class="card-body">
-    <div class="table-responsive">
-      <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+   <div class="table-responsive" >
+      <table  style="text-align:center;" class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
         <thead>
           <tr>
             <th>Id Venta </th>
-            <th>fecha</th>
+            <th>Fecha</th>
             <th>Valor venta </th>
             <th>Acciones</th>
           </tr>
         </thead>
-        
+         
         <tbody>
         {% for venta in ventas %}
           <tr>
             <th>{{venta[0]}}</th>
             <th>{{venta[1]}} </th>
             <th>{{venta[2]}}</th>
-            <th>{{venta[3]}}</th>
-            <th></th>
-            <th>editar - eliminar</th>
+            <th >
+               <a href="{{url_for('edit_venta',id=venta[0]) }}" class="btn btn-primary btn-icon-split">
+                <span class="icon text-white-50">
+                  <i class="fas fa-flag"></i>
+                </span>
+                <span class="text"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Editar</font></font></span>
+              </a>
+
+                <a href="{{url_for('delete_venta',id=venta[0]) }}" class="btn btn-danger btn-circle btn-lg">
+                    <i class="fas fa-trash"></i>
+                 </a>
+            </th>
           </tr>
           {% endfor %}
         </tbody>

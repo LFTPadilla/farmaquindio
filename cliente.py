@@ -1,5 +1,3 @@
-
-
 from flask import Flask, render_template, request, redirect, url_for, flash,Blueprint
 cliente = Blueprint('cliente',__name__)
 from app import mysql
@@ -26,7 +24,7 @@ def add_cliente():
         mysql.connection.commit()
 
         flash('Cliente agregado exitosamente')
-        return redirect(url_for('Index'))
+        return redirect(url_for(laborio.tabla_laboraio))
 
 
 @cliente.route('/edit_cliente/<id>')
