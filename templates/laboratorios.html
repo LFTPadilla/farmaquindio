@@ -1,8 +1,87 @@
 {% extends "base.html" %}
 
 
-{% block titulo %} Laboratorios {% endblock %} 
+{% block titulo %} Laboratorios {% endblock %}
 
 {% block contenido %}
+<!-- Page Heading -->
+<h1 class="h3 mb-2 text-gray-800">Laboratorios</h1>
+<p class="mb-4">Laboratorios registradas en la base de datos</p>
+
+<!-- DataTales Example -->
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Agregar nuevo laboratorio</h6>
+    </div>
+    <div class="card-body">
+
+        <form>
+
+            <div class="form-group row">
+
+                <label for="nombre" class="col-sm-2 col-form-label">Nombre laboratorio</label>
+                <div class="col-sm-3">
+                    <input class="form-control" id="nombre" placeholder="Ejm: laboratorios S.A">
+                </div>
+
+                <label for="idLaboratorio" class="col-sm-2 col-form-label">Codigo laboratorio</label>
+                <div class="col-sm-2">
+                    <input class="form-control" id="idLaboratorio" placeholder="Ejm: 12345">
+                </div>
+
+            </div>
+
+            <div class="form-group row">
+                <label for="direccion" class="col-sm-2 col-form-label">Direccion laboratorio</label>
+                <div class="col-sm-3">
+                    <input class="form-control" id="direccion" placeholder="Ejm: Cra. 14 #6-9">
+                </div>
+            </div>
+
+            <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal"
+                data-whatever="@mdo">Open modal for @mdo</button>
+            <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal"
+                data-whatever="@fat">Open modal for @fat</button>
+            <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal"
+                data-whatever="@getbootstrap">Open modal for @getbootstrap</button>
+
+            <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalLabel">New message</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <form>
+                                <div class="form-group">
+                                    <label for="recipient-name" class="col-form-label">Recipient:</label>
+                                    <input type="text" class="form-control" id="recipient-name">
+                                </div>
+                                <div class="form-group">
+                                    <label for="message-text" class="col-form-label">Message:</label>
+                                    <textarea class="form-control" id="message-text"></textarea>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                            <button type="button" class="btn btn-primary">Send message</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
 
 {% endblock %}
