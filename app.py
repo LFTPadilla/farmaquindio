@@ -1,4 +1,6 @@
-from flask import Flask, render_template, request, redirect, url_for, flash,Blueprint
+from cliente import cliente as cliente_blueprint
+from laboratorio import laboratorio as laboratorio_blueprint
+from flask import Flask, render_template, request, redirect, url_for, flash, Blueprint
 from flask_mysqldb import MySQL
 
 app = Flask(__name__, static_url_path='')
@@ -14,8 +16,6 @@ mysql = MySQL(app)
 
 app.secret_key = 'mysecretkey'
 
-from cliente import cliente as cliente_blueprint
-from laboratorio import laboratorio as laboratorio_blueprint
 
 app.register_blueprint(cliente_blueprint)
 app.register_blueprint(laboratorio_blueprint)
@@ -42,14 +42,14 @@ def ventas():
 
 @app.route('/add_venta', methods=['POST'])
 def add_venta():
-    
+
     if request.method == 'POST':
         venta = request.form['idventa']
         fecha = request.form['fecha']
         valor = request.form['valor']
         cur = mysql.connection.cursor()
         cur.execute('INSERT INTO venta (idventa,fecha,valor) VALUES (%s,%s,%s)',
-                    (venta,fecha,valor))
+                    (venta, fecha, valor))
         mysql.connection.commit()
 
         flash('Venta agregado exitosamente')
@@ -63,7 +63,7 @@ def edit_venta(id):
     data = cur.fetchall()
     return render_template('edit-venta.html', venta=data[0])
 
-<<<<<<< Updated upstream
+
 @app.route('/delete_venta/<string:id>')
 def delete_venta(id):
     cur = mysql.connection.cursor()
@@ -84,14 +84,14 @@ def detalle_ventas():
 
 @app.route('/add_detalleventa', methods=['POST'])
 def add_detalleventa():
-    
+
     if request.method == 'POST':
         venta = request.form['idventa']
         fecha = request.form['fecha']
         valor = request.form['valor']
         cur = mysql.connection.cursor()
         cur.execute('INSERT INTO venta (idventa,fecha,valor) VALUES (%s,%s,%s)',
-                    (idventa,fecha,valor))
+                    (venta, fecha, valor))
         mysql.connection.commit()
 
         flash('Venta agregado exitosamente')
@@ -106,6 +106,7 @@ def edit_detalle_venta(id):
     return render_template('edit-venta.html', venta=data[0])
 
 # laboratorios
+
 
 @app.route('/laboratorios')
 def laboratorios():
@@ -137,7 +138,6 @@ def edit_laboratorio(id):
 def delete_laboratorio(id):
     print("entro delete lab")
 
-=======
->>>>>>> Stashed changes
+
 if __name__ == '__main__':
     app.run(port=3000, debug=True)

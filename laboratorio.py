@@ -1,7 +1,6 @@
-from app import mysql
 from flask import Flask, render_template, request, redirect, url_for, flash, Blueprint
-
 laboratorio = Blueprint('laboratorio', __name__)
+from app import mysql
 
 
 # acciones laboratorio
