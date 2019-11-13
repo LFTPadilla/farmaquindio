@@ -36,41 +36,56 @@
                 <div class="col-sm-3">
                     <input class="form-control" id="direccion" placeholder="Ejm: Cra. 14 #6-9">
                 </div>
+                <button type="button" onclick="ponerNombre()" class="btn btn-primary" data-toggle="modal"
+                    data-target="#exampleModal" data-whatever="@getbootstrap">Lista telefonica</button>
             </div>
-
-            <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal"
-                data-whatever="@mdo">Open modal for @mdo</button>
-            <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal"
-                data-whatever="@fat">Open modal for @fat</button>
-            <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal"
-                data-whatever="@getbootstrap">Open modal for @getbootstrap</button>
 
             <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
                 aria-hidden="true">
                 <div class="modal-dialog" role="document">
+
                     <div class="modal-content">
+
                         <div class="modal-header">
-                            <h5 class="modal-title" id="exampleModalLabel">New message</h5>
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
+                            <h5 class="modal-title" id="tituloDialogo">Agregar un nuevo telefono</h5>
                         </div>
+
                         <div class="modal-body">
+
                             <form>
+
                                 <div class="form-group">
-                                    <label for="recipient-name" class="col-form-label">Recipient:</label>
-                                    <input type="text" class="form-control" id="recipient-name">
+                                    <p id="lab"></p>
+
+                                    <div class="col-sm-10">
+                                        <input class="form-control" id="numTelefono" placeholder="Ejm: 7365263">
+                                    </div>
                                 </div>
-                                <div class="form-group">
-                                    <label for="message-text" class="col-form-label">Message:</label>
-                                    <textarea class="form-control" id="message-text"></textarea>
-                                </div>
+
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">#</th>
+                                            <th scope="col">Numero telefonico</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tablaLista">
+
+                                    </tbody>
+                                </table>
+
                             </form>
+
                         </div>
+
                         <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                            <button type="button" class="btn btn-primary">Send message</button>
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                            <button type="button" onclick=guardar() class="btn btn-primary">Agregar
+                                telefono</button>
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                            <button type="button" class="btn btn-secondary">Actualizar</button>
                         </div>
+
                     </div>
                 </div>
             </div>
@@ -83,5 +98,36 @@
 
 
 
+
+{% endblock %}
+
+{% block codeJS %}
+
+<script>
+
+    function ponerNombre() {
+        let nombreLab = document.getElementById("nombre");
+        document.getElementById('lab').innerHTML = nombreLab.value;
+
+    }
+
+
+</script>
+
+<script>
+
+    function guardar() {
+
+        var _tel = document.getElementById("numTelefono").value;
+
+        var fila = "<tr><td>" + "1" + "<tr><td>" + _tel + "</td><td>";
+
+        var btn = document.createElement("TR");
+
+        btn.innerHTML = fila;
+        document.getElementById("tablaLista").appendChild(btn);
+    }
+
+</script>
 
 {% endblock %}

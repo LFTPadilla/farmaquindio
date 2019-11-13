@@ -1,6 +1,7 @@
 from flask import Flask, render_template, request, redirect, url_for, flash, Blueprint
 laboratorio = Blueprint('laboratorio', __name__)
-from app import mysql
+import app
+
 
 
 # acciones laboratorio
@@ -9,7 +10,7 @@ from app import mysql
 @laboratorio.route('/laboratorios')
 def laboratorios():
     print("entro laboratorios")
-    cursor = mysql.connection.cursor()
+    cursor = app.mysql.connection.cursor()
     cursor.execute('SELECT * FROM Laboratorio')
     data = cursor.fetchall()
     return render_template('laboratorios.html', laboratorios=data)
@@ -22,10 +23,10 @@ def add_laboratorio():
         idLaboratorio = request.form['idLaboratorio']
         nombre = request.form['nombre']
         telefono = request.form['telefono']
-        cursor = mysql.connection.cursor()
+        cursor = app.mysql.connection.cursor()
         cursor.execute('INSERT INTO Laboratorio (idLaboratorio, nombre, telefono) VALUES (%s, %s, %s)',
                        (idLaboratorio, nombre, telefono))
-        mysql.connection.commit()
+        app.mysql.connection.commit()
 
         flash('Laboratorio agregado correctamente')
         return redirect(url_for('/laboratorios'))
@@ -34,7 +35,7 @@ def add_laboratorio():
 @laboratorio.route('/edit_laboratorio/<string:id>')
 def edit_laboratorio(id):
     print("entro edit lab")
-    cursor = mysql.connection.cursor()
+    cursor = app.mysql.connection.cursor()
     cursor.execute('SELECT * FROM Laboratorio WHERE idLaboratorio = {0}')
 
 
