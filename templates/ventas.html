@@ -1,4 +1,12 @@
-{% extends "base.html" %}
+{% if session.admin %}
+  {% extends "admin/base.html" %} 
+{% endif %}
+
+{% if not session.admin %}
+
+{% extends "empleado/base.html" %} 
+
+{% endif %}
 
 
 {% block titulo %}Tabla ventas {% endblock %}

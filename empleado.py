@@ -89,6 +89,9 @@ def add_empleado():
 
         flash('empleado agregado exitosamente')
         return redirect(url_for('empleado.tabla_empleados'))
+    else:
+        return render_template()
+
 
 
 @empleado.route('/delete_empleado/<string:id>')
