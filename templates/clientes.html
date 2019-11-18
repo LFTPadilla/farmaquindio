@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 
-{% block titulo %}Tabla Clientes {% endblock %} 
+{% block titulo %}Tabla Clientes {% endblock %}
 
 {% block contenido %}
 
@@ -26,9 +26,9 @@
             <th>Acciones</th>
           </tr>
         </thead>
-        
+
         <tbody>
-        {% for cliente in clientes %}
+          {% for cliente in clientes %}
           <tr>
             <th>{{cliente[0]}}</th>
             <th>{{cliente[1]}} {{cliente[2]}} {{cliente[3]}} {{cliente[4]}}</th>

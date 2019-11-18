@@ -15,7 +15,7 @@
     </div>
     <div class="card-body">
 
-        <form>
+        <form method="POST" action="/add_laboratorio">
 
             <div class="form-group row">
 
@@ -47,7 +47,7 @@
                     <div class="modal-content">
 
                         <div class="modal-header">
-                            <h5 class="modal-title" id="tituloDialogo">Agregar un nuevo telefono</h5>
+                            <h5 class="modal-title" id="tituloDialogo">Agregar un nuevo tel+efono</h5>
                         </div>
 
                         <div class="modal-body">
@@ -62,7 +62,7 @@
                                     </div>
                                 </div>
 
-                                <table class="table table-sm">
+                                <table class="table table-sm" id="tablita">
                                     <thead>
                                         <tr>
                                             <th scope="col">#</th>
@@ -79,11 +79,25 @@
                         </div>
 
                         <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
-                            <button type="button" onclick=guardar() class="btn btn-primary">Agregar
-                                telefono</button>
-                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
-                            <button type="button" class="btn btn-secondary">Actualizar</button>
+
+                            <div class="btn-toolbar" role="toolbar" aria-label="Toolbar with button groups">
+
+                                <div class="btn-group mr-2" role="group" aria-label="First group">
+                                    <button type="button" style="margin: 2px;" class="btn btn-outline-success"
+                                        onclick=guardar()>Agregar
+                                        telefono</button>
+                                    <button type="button" style="margin: 2px;"
+                                        class="btn btn-outline-info">Actualizar</button>
+                                    <button type="button" style="margin: 2px;"
+                                        class="btn btn-outline-primary">Eliminar</button>
+                                </div>
+
+                                <div class="btn-group" role="group" aria-label="Third group">
+                                    <button type="button" style="margin: 2px;" class="btn btn-outline-danger"
+                                        data-dismiss="modal">Cerrar</button>
+                                </div>
+                            </div>
+
                         </div>
 
                     </div>
@@ -118,9 +132,11 @@
 
     function guardar() {
 
-        var _tel = document.getElementById("numTelefono").value;
+        var telefono = document.getElementById("numTelefono").value;
 
-        var fila = "<tr><td>" + "1" + "<tr><td>" + _tel + "</td><td>";
+        var filas = document.getElementById("tablaLista").getElementsByTagName("TR").length;
+
+        var fila = "<tr><td>" + (filas + 1) + "<tr><td>" + telefono + "</td><td>";
 
         var btn = document.createElement("TR");
 
