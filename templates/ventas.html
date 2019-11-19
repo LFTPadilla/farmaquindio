@@ -21,7 +21,7 @@
 <div class="card shadow mb-4">
   <div class="card-header py-3">
     <h4 style="text-align:center;" class="m-0 font-weight-bold text-primary">Listado</h4>
-    <a style="float: right;" href="{{url_for('add_venta') }}" class="btn btn-success btn-circle">
+    <a style="float: right;" href="{{url_for('venta.add_venta') }}" class="btn btn-success btn-circle">
       <i class="fas fa-check"></i>
     </a>
 
@@ -45,7 +45,7 @@
             <th>{{venta[1]}} </th>
             <th>{{venta[2]}}</th>
             <th>
-              <a href="{{url_for('edit_venta',id=venta[0]) }}" class="btn btn-primary btn-icon-split">
+              <a href="{{url_for('venta.edit_venta',id=venta[0]) }}" class="btn btn-primary btn-icon-split">
                 <span class="icon text-white-50">
                   <i class="fas fa-flag"></i>
                 </span>
@@ -56,7 +56,7 @@
                 </span>
               </a>
 
-              <a href="{{url_for('delete_venta',id=venta[0]) }}" class="btn btn-danger btn-circle btn-lg">
+              <a href="{{url_for('venta.delete_venta',id=venta[0]) }}" class="btn btn-danger btn-circle btn-lg">
                 <i class="fas fa-trash"></i>
               </a>
             </th>
