@@ -9,6 +9,8 @@ INSERT INTO `cliente` (`idCliente`, `primerNombre`, `segundoNombre`, `primerApel
 ('99101408147', 'Andres', 'Felipe', 'Montes', 'Giraldo');
 
 
+INSERT INTO `pedido` (`idPedido`, `fechaCompra`, `valor`, `Empleado_cedula`) VALUES
+(3, '2019-11-05', 40000, '1');
 --
 
 INSERT INTO `empleado` (`cedula`, `primerNombre`, `segundoNombre`, `primerApellido`, `segundoApellido`, `email`, `password`) VALUES
@@ -37,3 +39,5 @@ INSERT INTO `venta` (`idVenta`, `fecha`, `valor`, `Cliente_idCliente`, `Empleado
 (1, '2019-11-08', 15000, '001', '1'),
 (2, '2019-12-08', 25000, '001', '1'),
 (3, '2019-09-02', 80000, '002', '1');
+
+

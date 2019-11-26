@@ -90,7 +90,7 @@ def add_empleado():
         flash('empleado agregado exitosamente')
         return redirect(url_for('empleado.tabla_empleados'))
     else:
-        return render_template()
+        return redirect(url_for('empleado.tabla_empleados'))
 
 
 

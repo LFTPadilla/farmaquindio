@@ -1,15 +1,21 @@
-from flask import Flask, render_template, request, redirect, url_for, flash,Blueprint
+from flask import Flask, render_template, request, redirect, url_for, flash,Blueprint,session
 cliente = Blueprint('cliente',__name__)
 from app import mysql
 
 # clientes
-@cliente.route('/clientes')
+@cliente.route('/tabla_clientes')
 def tabla_clientes():
-    cur = mysql.connection.cursor()
-    cur.execute('SELECT * FROM Cliente ')
-    data = cur.fetchall()
-    return render_template('clientes.html', clientes=data)
-
+    print("ENTRO A TABLA CLIENTES")
+    if not 'admin' in session:
+        err = "Por favor ingrese para poder continuar."
+        return redirect(url_for('login',error=err))
+    else:
+       
+        cur = mysql.connection.cursor()
+        cur.execute('SELECT * FROM Cliente ')
+        data = cur.fetchall()
+        return render_template('clientes.html', clientes=data)
+    
 
 @cliente.route('/add_cliente', methods=['POST'])
 def add_cliente():
