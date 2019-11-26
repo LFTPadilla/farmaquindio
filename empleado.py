@@ -17,7 +17,7 @@ def perfil(id):
             emp = {}
             if session['admin'] == True:
                 cur = mysql.connection.cursor()
-                cur.execute('SELECT * FROM empleado WHERE cedula="{0}"'.format(id))
+                cur.execute('SELECT * FROM Empleado WHERE cedula="{0}"'.format(id))
                 data = cur.fetchall()[0]
                 
                 emp['cedula'] = data[0]
@@ -67,7 +67,7 @@ def tabla_empleados():
         if session['admin'] == True:
 
             cur = mysql.connection.cursor()
-            cur.execute('SELECT * FROM empleado ')
+            cur.execute('SELECT * FROM Empleado ')
             data = cur.fetchall()
             return render_template('admin/tabla_empleados.html',session = session,empleados=data)
         else:
@@ -102,7 +102,7 @@ def delete_empleado(id):
     else:
         if session['admin'] == True:
             cur = mysql.connection.cursor()
-            cur.execute('DELETE FROM empleado WHERE cedula = {0}'.format(id))
+            cur.execute('DELETE FROM Empleado WHERE cedula = {0}'.format(id))
             mysql.connection.commit()
             flash("Contacto removido", id)
             return redirect(url_for('Index'))
@@ -120,7 +120,7 @@ def update_empleado(id):
         telefono = request.form['telefono']
         cur = mysql.connection.cursor()
         cur.execute(
-            'UPDATE empleado SET nombre = %s,  WHERE cedula = %s', (nombre, telefono, id))
+            'UPDATE Empleado SET nombre = %s,  WHERE cedula = %s', (nombre, telefono, id))
         mysql.connection.commit()
 
         flash('empleado actualizado exitosamente')

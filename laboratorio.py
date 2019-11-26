@@ -7,16 +7,16 @@ import app
 # acciones laboratorio
 
 
-@laboratorio.route('/laboratorios')
+@laboratorio.route('/tabla_laboratorios')
 def laboratorios():
     print("entro laboratorios")
     cursor = app.mysql.connection.cursor()
     cursor.execute('SELECT * FROM Laboratorio')
     data = cursor.fetchall()
-    return render_template('laboratorios.html', laboratorios=data)
+    return render_template('admin/laboratorios.html', laboratorios=data)
 
 
-@laboratorio.route('/add_laboratorio', methods=['POST'])
+@laboratorio.route('/tabla_add_laboratorio', methods=['POST'])
 def add_laboratorio():
     if request.method == 'POST':
         print("entro add laboratorio")
@@ -32,13 +32,13 @@ def add_laboratorio():
         return redirect(url_for('/laboratorios'))
 
 
-@laboratorio.route('/edit_laboratorio/<string:id>')
+@laboratorio.route('/tabla_edit_laboratorio/<string:id>')
 def edit_laboratorio(id):
     print("entro edit lab")
     cursor = app.mysql.connection.cursor()
     cursor.execute('SELECT * FROM Laboratorio WHERE idLaboratorio = {0}')
 
 
-@laboratorio.route('/delete_laboratorio/<string:id>')
+@laboratorio.route('/tabla_delete_laboratorio/<string:id>')
 def delete_laboratorio(id):
     print("entro delete lab")
