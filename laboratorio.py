@@ -12,6 +12,7 @@ def laboratorios():
     cursor = app.mysql.connection.cursor()
     cursor.execute('SELECT * FROM Laboratorio')
     data = cursor.fetchall()
+    print(data)
     return render_template('admin/laboratorios.html', laboratorios=data)
 
 
@@ -41,7 +42,7 @@ def add_laboratorio():
         app.mysql.connection.commit()
 
         flash('Laboratorio agregado correctamente')
-        return redirect(url_for('/laboratorios'))
+        return redirect(url_for('/tabla_laboratorios'))
 
 
 @laboratorio.route('/tabla_edit_laboratorio/<string:id>')
@@ -51,6 +52,11 @@ def edit_laboratorio(id):
     cursor.execute('SELECT * FROM Laboratorio WHERE idLaboratorio = {0}')
 
 
-@laboratorio.route('/tabla_delete_laboratorio/<string:id>')
+@laboratorio.route('/delete_laboratorio/<string:id>')
 def delete_laboratorio(id):
     print("entro delete lab")
+    cursor = app.mysql.connection.cursor()
+    cursor.execute('DELETE FROM Laboratorio WHERE idLaboratorio = {0}' .format(id))
+    app.mysql.connection.commit()
+    flash('Laboratorio borrado correctamente')
+    return redirect(url_for('/tabla_laboratorios'))
