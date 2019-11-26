@@ -20,11 +20,13 @@ from cliente import cliente as cliente_blueprint
 from laboratorio import laboratorio as laboratorio_blueprint
 from empleado import empleado as empleado_blueprint
 from venta import venta as venta_blueprint
+from pedido import pedido as pedido_blueprint
 
 app.register_blueprint(cliente_blueprint)
 app.register_blueprint(laboratorio_blueprint)
 app.register_blueprint(empleado_blueprint)
 app.register_blueprint(venta_blueprint)
+app.register_blueprint(pedido_blueprint)
 
 
 @app.route('/',methods=['POST','GET'])
@@ -91,42 +93,6 @@ def logout():
     session.pop('admin', None)
       
     return redirect(url_for('login'))
-
-
-
-# laboratorios
-
-
-@app.route('/laboratorios')
-def laboratorios():
-    pass
-
-
-@app.route('/add_laboratorio', methods=['POST'])
-def add_laboratorio():
-    if request.method == 'POST':
-        print("entro add laboratorio")
-        idLaboratorio = request.form['idLaboratorio']
-        nombre = request.form['nombre']
-        telefono = request.form['telefono']
-        cursor = mysql.connection.cursor()
-        cursor.execute('INSERT INTO Laboratorio (idLaboratorio, nombre, telefono) VALUES (%s, %s, %s)',
-                       (idLaboratorio, nombre, telefono))
-        mysql.connection.commit()
-
-        flash('Laboratorio agregado correctamente')
-        return redirect(url_for('Index'))
-
-
-@app.route('/edit_laboratorio/<string:id>')
-def edit_laboratorio(id):
-    print("entro edit lab")
-
-
-@app.route('/delete_laboratorio/<string:id>')
-def delete_laboratorio(id):
-    print("entro delete lab")
-
 
 if __name__ == '__main__':
     app.run(port=3000, debug=True)

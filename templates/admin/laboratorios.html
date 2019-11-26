@@ -1,5 +1,6 @@
+{% if session.admin %}
 {% extends "admin/base.html" %}
-
+{% endif %}
 
 {% block titulo %} Laboratorios {% endblock %}
 
@@ -15,7 +16,7 @@
     </div>
     <div class="card-body">
 
-        <form method="POST" action="/add_laboratorio">
+        <form method="POST" action="/tabla_add_laboratorio">
 
             <div class="form-group row">
 
@@ -24,7 +25,7 @@
                     <input class="form-control" id="nombre" placeholder="Ejm: laboratorios S.A">
                 </div>
 
-                <label for="idLaboratorio" class="col-sm-2 col-form-label">Codigo laboratorio</label>
+                <label for="idLaboratorio" class="col-sm-2 col-form-label">Código laboratorio</label>
                 <div class="col-sm-2">
                     <input class="form-control" id="idLaboratorio" placeholder="Ejm: 12345">
                 </div>
@@ -32,27 +33,33 @@
             </div>
 
             <div class="form-group row">
-                <label for="direccion" class="col-sm-2 col-form-label">Direccion laboratorio</label>
+
+                <label for="direccion" class="col-sm-2 col-form-label">Dirección</label>
                 <div class="col-sm-3">
-                    <input class="form-control" id="direccion" placeholder="Ejm: Cra. 14 #6-9">
+                    <input class="form-control" id="direccion" placeholder="Ejm: Cra. 14 #4-5">
                 </div>
-                <button type="button" onclick="ponerNombre()" class="btn btn-primary" data-toggle="modal"
-                    data-target="#exampleModal" data-whatever="@getbootstrap">Lista telefonica</button>
+                <div class="col-sm-6">
+                    <button type="button" onclick="ponerNombre()" class="btn btn-primary" data-toggle="modal"
+                        data-target="#modalTelefonos" data-whatever="@getbootstrap">Lista telefonica</button>
+
+                    <a class="btn btn-primary" href="#" role="button">Guardar laboratorio</a>
+
+                </div>
             </div>
 
-            <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+            <div class="modal fade" id="modalTelefonos" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
                 aria-hidden="true">
                 <div class="modal-dialog" role="document">
 
                     <div class="modal-content">
 
                         <div class="modal-header">
-                            <h5 class="modal-title" id="tituloDialogo">Agregar un nuevo tel+efono</h5>
+                            <h5 class="modal-title" id="tituloDialogo">Agregar un nuevo telefono</h5>
                         </div>
 
                         <div class="modal-body">
 
-                            <form>
+                            <form id="tabla">
 
                                 <div class="form-group">
                                     <p id="lab"></p>
@@ -136,7 +143,7 @@
 
         var filas = document.getElementById("tablaLista").getElementsByTagName("TR").length;
 
-        var fila = "<tr><td>" + (filas + 1) + "<tr><td>" + telefono + "</td><td>";
+        var fila = "<tr>" + "<td>" + (filas + 1) + "</td>" + "<td>" + telefono + "</td>" + "</tr>";
 
         var btn = document.createElement("TR");
 

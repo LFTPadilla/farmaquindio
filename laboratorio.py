@@ -1,7 +1,6 @@
+import app
 from flask import Flask, render_template, request, redirect, url_for, flash, Blueprint
 laboratorio = Blueprint('laboratorio', __name__)
-import app
-
 
 
 # acciones laboratorio
@@ -22,10 +21,23 @@ def add_laboratorio():
         print("entro add laboratorio")
         idLaboratorio = request.form['idLaboratorio']
         nombre = request.form['nombre']
-        telefono = request.form['telefono']
+        direccion = request.form['direccion']
         cursor = app.mysql.connection.cursor()
-        cursor.execute('INSERT INTO Laboratorio (idLaboratorio, nombre, telefono) VALUES (%s, %s, %s)',
-                       (idLaboratorio, nombre, telefono))
+
+        # se obtienen todas las filas de la tabla
+        filas = request.form['tabla'].getElementById(
+            "tablaLista").getElementsByTagName("TR")
+
+        # se itera en cada una de las filas almacenadas
+        for fila in filas:
+            telefono = fila.getElementsByTagName("td")[1]
+            print("hola" + telefono.text)
+            cursor.execute(
+                'INSERT INTO telefonoLaboratorio (numero, Laboratorio_idLaboratorio) VALUES (%s,%s)', (telefono.text, idLaboratorio))
+            app.mysql.connection.commit()
+
+        cursor.execute('INSERT INTO Laboratorio (idLaboratorio, nombre, direccion) VALUES (%s, %s, %s)',
+                       (idLaboratorio, nombre, direccion))
         app.mysql.connection.commit()
 
         flash('Laboratorio agregado correctamente')
