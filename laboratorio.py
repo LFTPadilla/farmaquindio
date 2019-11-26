@@ -1,38 +1,51 @@
+import app
 from flask import Flask, render_template, request, redirect, url_for, flash, Blueprint
 laboratorio = Blueprint('laboratorio', __name__)
-import app
-
 
 
 # acciones laboratorio
 
 
-@laboratorio.route('/laboratorios')
+@laboratorio.route('/tabla_laboratorios')
 def laboratorios():
     print("entro laboratorios")
     cursor = app.mysql.connection.cursor()
     cursor.execute('SELECT * FROM Laboratorio')
     data = cursor.fetchall()
-    return render_template('laboratorios.html', laboratorios=data)
+    print(data)
+    return render_template('admin/laboratorios.html', laboratorios=data)
 
 
-@laboratorio.route('/add_laboratorio', methods=['POST'])
+@laboratorio.route('/tabla_add_laboratorio', methods=['POST'])
 def add_laboratorio():
     if request.method == 'POST':
         print("entro add laboratorio")
         idLaboratorio = request.form['idLaboratorio']
         nombre = request.form['nombre']
-        telefono = request.form['telefono']
+        direccion = request.form['direccion']
         cursor = app.mysql.connection.cursor()
-        cursor.execute('INSERT INTO Laboratorio (idLaboratorio, nombre, telefono) VALUES (%s, %s, %s)',
-                       (idLaboratorio, nombre, telefono))
+
+        # se obtienen todas las filas de la tabla
+        filas = request.form['tabla'].getElementById(
+            "tablaLista").getElementsByTagName("TR")
+
+        # se itera en cada una de las filas almacenadas
+        for fila in filas:
+            telefono = fila.getElementsByTagName("td")[1]
+            print("hola" + telefono.text)
+            cursor.execute(
+                'INSERT INTO telefonoLaboratorio (numero, Laboratorio_idLaboratorio) VALUES (%s,%s)', (telefono.text, idLaboratorio))
+            app.mysql.connection.commit()
+
+        cursor.execute('INSERT INTO Laboratorio (idLaboratorio, nombre, direccion) VALUES (%s, %s, %s)',
+                       (idLaboratorio, nombre, direccion))
         app.mysql.connection.commit()
 
         flash('Laboratorio agregado correctamente')
-        return redirect(url_for('/laboratorios'))
+        return redirect(url_for('/tabla_laboratorios'))
 
 
-@laboratorio.route('/edit_laboratorio/<string:id>')
+@laboratorio.route('/tabla_edit_laboratorio/<string:id>')
 def edit_laboratorio(id):
     print("entro edit lab")
     cursor = app.mysql.connection.cursor()
@@ -42,3 +55,8 @@ def edit_laboratorio(id):
 @laboratorio.route('/delete_laboratorio/<string:id>')
 def delete_laboratorio(id):
     print("entro delete lab")
+    cursor = app.mysql.connection.cursor()
+    cursor.execute('DELETE FROM Laboratorio WHERE idLaboratorio = {0}' .format(id))
+    app.mysql.connection.commit()
+    flash('Laboratorio borrado correctamente')
+    return redirect(url_for('/tabla_laboratorios'))
