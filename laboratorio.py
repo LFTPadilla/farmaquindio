@@ -130,7 +130,7 @@ def agendaTelefonica(id):
     print("entro agenda")
     cursor = app.mysql.connection.cursor()
     cursor.execute(
-        'SELECT * FROM Laboratorio WHERE idLaboratorio="{0}"'.format(id))
+        'SELECT * FROM telefonoLaboratorio WHERE Laboratorio_idLaboratorio="{0}"'.format(id))
     data = cursor.fetchall()
-    print(data)
+    print('los datos: ' ,data)
     return data

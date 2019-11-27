@@ -43,4 +43,15 @@ INSERT INTO `Venta` (`idVenta`, `fecha`, `valor`, `Cliente_idCliente`, `Empleado
 INSERT INTO `Laboratorio` (`idLaboratorio`, `nombre`, `direccion`) VALUES
 (123, 'Laboratorios S.A', 'Cra 15 #4-5');
 INSERT INTO `Laboratorio` (`idLaboratorio`, `nombre`, `direccion`) VALUES
-(1235, 'LaSante', 'Cra 14 #4-5');
+(1234, 'MK', 'Cra 14 #4-5');
+INSERT INTO `Laboratorio` (`idLaboratorio`, `nombre`, `direccion`) VALUES
+(1235, 'Osphar', 'Cra 14 #4-5');
+INSERT INTO `Laboratorio` (`idLaboratorio`, `nombre`, `direccion`) VALUES
+(1236, 'LaSante', 'Cra 14 #4-5');
+
+INSERT INTO `telefonoLaboratorio` (`numero`, `Laboratorio_idLaboratorio`) VALUES
+('9384938', 123);
+INSERT INTO `telefonoLaboratorio` (`numero`, `Laboratorio_idLaboratorio`) VALUES
+('93849348', 123);
+INSERT INTO `telefonoLaboratorio` (`numero`, `Laboratorio_idLaboratorio`) VALUES
+('93849318', 1234);
