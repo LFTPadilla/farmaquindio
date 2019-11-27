@@ -7,7 +7,7 @@
 {% block contenido %}
 
 <!-- Page Heading -->
-<h1 class="h3 mb-2 text-gray-800">empleados</h1>
+<h1 class="h3 mb-2 text-gray-800">Empleados</h1>
 <p class="mb-4">Empleados registrados en la base de datos</p>
 
 <!-- DataTales Example -->
@@ -36,7 +36,7 @@
         {% for empleado in empleados %}
           <tr>
             <th>{{empleado[0]}}</th>
-            <th>{{empleado[1]}} {{empleado[2]}}</th>
+            <th>{{empleado[1]}} {% if empleado[2] %}{{empleado[2]}}{% endif%}</th>
             <th>{{empleado[3]}} {{empleado[4]}}</th>
             <th>{{empleado[5]}}</th>
             <th >

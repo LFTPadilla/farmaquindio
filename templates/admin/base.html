@@ -217,7 +217,7 @@
                   Activity Log
                 </a>
                 <div class="dropdown-divider"></div>
-                <a class="dropdown-item" href="logout" data-toggle="modal" data-target="#logoutModal">
+                <a class="dropdown-item" href="{{url_for('logout')}}" data-toggle="modal" data-target="#logoutModal">
                   <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
                   Logout
                 </a>
@@ -281,7 +281,7 @@
         <div class="modal-body">Selecciona "Salir" para cerrar la session actual.</div>
         <div class="modal-footer">
           <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancelar</button>
-          <a class="btn btn-primary" href="logout">Salir</a>
+          <a class="btn btn-primary" href="{{url_for('logout')}}">Salir</a>
         </div>
       </div>
     </div>
