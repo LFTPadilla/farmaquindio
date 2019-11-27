@@ -81,9 +81,8 @@ def perfilLab(id):
                 laboratorio['idLaboratorio'] = data[0]
                 laboratorio['nombre'] = data[1]
                 laboratorio['direccion'] = data[2]
-                return render_template('perfilLab.html', session=app.session, laboratorio=laboratorio)
+                return render_template('admin/perfilLab.html', session=app.session, laboratorio=laboratorio)
 
-        return render_template('perfilLab.html', session=app.session,
-                               laboratorio=app.session)
+        return render_template('admin/perfilLab.html', session=app.session,laboratorio=app.session)
 
 
