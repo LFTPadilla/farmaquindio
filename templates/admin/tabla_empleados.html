@@ -1,7 +1,8 @@
-{% extends "admin/base.html" %}
+
+{% extends "admin/base.html" %} 
 
 
-{% block titulo %}Tabla empleados {% endblock %}
+{% block titulo %}Tabla empleados {% endblock %} 
 
 {% block contenido %}
 
@@ -14,13 +15,13 @@
   <div class="card-header py-3">
     <h4 style="text-align:center;" class="m-0 font-weight-bold text-primary">Listado</h4>
     <a style="float: right;" href="{{url_for('empleado.add_empleado') }}" class="btn btn-success btn-circle">
-      <i class="fas fa-check"></i>
-    </a>
-
+        <i class="fas fa-check"></i>
+      </a>
+    
   </div>
   <div class="card-body">
-    <div class="table-responsive">
-      <table style="text-align:center;" class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+   <div class="table-responsive" >
+      <table  style="text-align:center;" class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
         <thead>
           <tr>
             <th>Cedula </th>
@@ -30,30 +31,25 @@
             <th>Acciones</th>
           </tr>
         </thead>
-
+         
         <tbody>
-          {% for empleado in empleados %}
+        {% for empleado in empleados %}
           <tr>
             <th>{{empleado[0]}}</th>
             <th>{{empleado[1]}} {% if empleado[2] %}{{empleado[2]}}{% endif%}</th>
             <th>{{empleado[3]}} {{empleado[4]}}</th>
             <th>{{empleado[5]}}</th>
-            <th>
-              <a href="{{url_for('empleado.perfil',id=empleado[0]) }}" class="btn btn-primary btn-icon-split">
+            <th >
+               <a href="{{url_for('empleado.perfil',id=empleado[0]) }}" class="btn btn-primary btn-icon-split">
                 <span class="icon text-white-50">
                   <i class="fas fa-flag"></i>
                 </span>
-                <span class="text">
-                  <font style="vertical-align: inherit;">
-                    <font style="vertical-align: inherit;">Editar</font>
-                  </font>
-                </span>
+                <span class="text"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Editar</font></font></span>
               </a>
 
-              <a href="{{url_for('empleado.delete_empleado',id=empleado[0]) }}"
-                class="btn btn-danger btn-circle btn-lg">
-                <i class="fas fa-trash"></i>
-              </a>
+                <a href="{{url_for('empleado.delete_empleado',id=empleado[0]) }}" class="btn btn-danger btn-circle btn-lg">
+                    <i class="fas fa-trash"></i>
+                 </a>
             </th>
           </tr>
           {% endfor %}
