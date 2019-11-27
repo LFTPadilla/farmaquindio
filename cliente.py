@@ -88,11 +88,11 @@ def add_cliente():
         if session['admin'] == True:
             if request.method == 'POST':
                 cur = mysql.connection.cursor()
-                consulta = """INSERT INTO `Empleado` ( `primerNombre`, `segundoNombre`, `primerApellido`, `segundoApellido`) VALUES                   ('{0}', '{1}', '{2}', '{3}')""".format(request.form['primerNombre'],request.form['segundoNombre'], request.form['primerApellido'], request.form['segundoApellido'])
+                consulta = """INSERT INTO `Cliente` (  idCliente,primerNombre, segundoNombre, primerApellido, segundoApellido) VALUES (NULL,'{0}', '{1}', '{2}', '{3}')""".format(request.form['primerNombre'],request.form['segundoNombre'], request.form['primerApellido'], request.form['segundoApellido'])
+                print (consulta)
                 cur.execute(consulta)
                 mysql.connection.commit()
-
-                flash('Cliente agregado exitosamente')
+            
                 return redirect(url_for('cliente.tabla_clientes'))
                 
             else:

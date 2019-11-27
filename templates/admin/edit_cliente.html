@@ -1,0 +1,74 @@
+
+{% extends "admin/base.html" %} 
+
+
+{% block titulo %}Editar Cliente{% endblock %} 
+
+{% block contenido %}
+
+<!-- Page Heading -->
+<h1 class="h3 mb-2 text-gray-800">Cliente</h1>
+<p class="mb-4">
+    En esta area podrá encontrar datos relacionados al perfil de {{cliente.primerNombre}}
+</p>
+
+<!-- DataTales Example -->
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Datos personales</h6>
+    </div>
+    <div class="card-body">
+        <form action="{{url_for('cliente.edit_perfil')}}" method="post">
+           
+           
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="name">Primer Nombre</label>
+                        <input type="text" class="form-control" id="primerNombre" name="primerNombre" 
+                            value="{{cliente.primerNombre}}" />
+                        <input type="hidden" class="form-control"  name="idCliente" 
+                        value="{{cliente.idCliente}}" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="name">Segundo Nombre</label>
+                        <input type="text" class="form-control" id="segundoNombre" name="segundoNombre" 
+                            value="{{cliente.segundoNombre}}" />
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="name">Primer apellido</label>
+                        <input type="text" class="form-control" id="primerApellido" name="primerApellido" 
+                            value="{{cliente.primerApellido}}" />
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="name">Segundo apellido</label>
+                        <input type="text" class="form-control" id="segundoApellido" name="segundoApellido" 
+                            value="{{cliente.segundoApellido}}" />
+                    </div>
+                </div>
+            </div>
+        
+
+            <button type="submit"  class="btn btn-primary btn-icon-split">
+                <span class="icon text-white-50">
+                    <i class="fas fa-flag"></i>
+                </span>
+                <span class="text"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Editar cliente</font></font></span>
+            </button>
+           
+     
+        </form>
+    </div>
+</div>
+
+{% endblock %}
+
+
