@@ -41,4 +41,6 @@ INSERT INTO `Venta` (`idVenta`, `fecha`, `valor`, `Cliente_idCliente`, `Empleado
 (3, '2019-09-02', 80000, '002', '1');
 
 INSERT INTO `Laboratorio` (`idLaboratorio`, `nombre`, `direccion`) VALUES
-(123, 'BAYER', 'la isabela mz 15 #16');
+(123, 'Laboratorios S.A', 'Cra 15 #4-5');
+INSERT INTO `Laboratorio` (`idLaboratorio`, `nombre`, `direccion`) VALUES
+(1235, 'LaSante', 'Cra 14 #4-5');
