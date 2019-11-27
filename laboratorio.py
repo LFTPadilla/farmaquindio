@@ -44,6 +44,7 @@ def add_laboratorio():
         flash('Laboratorio agregado correctamente')
         return redirect(url_for('/tabla_laboratorios'))
 
+
 @laboratorio.route('/edit_laboratorio/<string:id>')
 def edit_laboratorio(id):
     print("entro edit lab")
@@ -84,3 +85,5 @@ def perfilLab(id):
 
         return render_template('perfilLab.html', session=app.session,
                                laboratorio=app.session)
+
+
