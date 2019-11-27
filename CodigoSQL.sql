@@ -24,7 +24,7 @@ USE `farmaquindiodb` ;
 DROP TABLE IF EXISTS `farmaquindiodb`.`Cliente` ;
 
 CREATE TABLE IF NOT EXISTS `farmaquindiodb`.`Cliente` (
-  `idCliente` VARCHAR(25) NOT NULL,
+  `idCliente` INT(11) AUTO_INCREMENT NOT NULL,
   `primerNombre` VARCHAR(45) NULL,
   `segundoNombre` VARCHAR(45) NULL,
   `primerApellido` VARCHAR(45) NULL,
@@ -40,7 +40,7 @@ DROP TABLE IF EXISTS `farmaquindiodb`.`telefonoCliente` ;
 
 CREATE TABLE IF NOT EXISTS `farmaquindiodb`.`telefonoCliente` (
   `numero` VARCHAR(15) NOT NULL,
-  `Cliente_cedula` VARCHAR(25) NOT NULL,
+  `Cliente_cedula` INT(11) NOT NULL,
   PRIMARY KEY (`Cliente_cedula`, `numero`),
   INDEX `fk_telefonoCliente_Cliente_idx` (`Cliente_cedula` ASC),
   CONSTRAINT `fk_telefonoCliente_Cliente`
@@ -77,7 +77,7 @@ CREATE TABLE IF NOT EXISTS `farmaquindiodb`.`Venta` (
   `idVenta` INT NOT NULL,
   `fecha` DATE NULL,
   `valor` DOUBLE NULL,
-  `Cliente_idCliente` VARCHAR(25) NOT NULL,
+  `Cliente_idCliente` INT NOT NULL,
   `Empleado_cedula` VARCHAR(25) NOT NULL,
   PRIMARY KEY (`idVenta`, `Cliente_idCliente`, `Empleado_cedula`),
   INDEX `fk_Venta_Cliente1_idx` (`Cliente_idCliente` ASC),

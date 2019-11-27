@@ -1,67 +1,121 @@
 from flask import Flask, render_template, request, redirect, url_for, flash,Blueprint,session
 cliente = Blueprint('cliente',__name__)
-from app import mysql
+from app import mysql,session
 
-# clientes
-@cliente.route('/tabla_clientes')
-def tabla_clientes():
-    print("ENTRO A TABLA CLIENTES")
+
+
+
+@cliente.route('/perfil/<id>')
+def perfil(id):
     if not 'admin' in session:
         err = "Por favor ingrese para poder continuar."
         return redirect(url_for('login',error=err))
     else:
-       
-        cur = mysql.connection.cursor()
-        cur.execute('SELECT * FROM Cliente ')
-        data = cur.fetchall()
-        return render_template('clientes.html', clientes=data)
-    
+        if session['admin'] == True:
 
-@cliente.route('/add_cliente', methods=['POST'])
+            if id != None:
+                print("Entron 3")
+                cli={}
+                cur = mysql.connection.cursor()
+                cur.execute('SELECT * FROM Cliente WHERE idCliente="{0}"'.format(id))
+                data = cur.fetchall()
+                print(data)
+                if len(data)>0:
+                    data = data[0]
+                    cli['idCliente'] = data[0]
+                    cli['primerNombre'] = data[1]
+                    cli['segundoNombre'] = data[2]
+                    cli['primerApellido'] = data[3]
+                    cli['segundoApellido'] = data[4]
+                    return render_template('admin/edit_cliente.html',session = session,cliente=cli)
+        else:
+            print("Entron 4")
+            if id == None:
+                return render_template('perfil.html',session = session,cliente=session)
+            else:
+                return render_template('cliente/home.html',session = session, error="No tiene los permisos para acceder a esta página")
+        return render_template('tabla_clientes.html',session = session,empleado=session)
+            
+@cliente.route('/edit_perfil',methods=['POST'])
+def edit_perfil():
+    if not 'admin' in session:
+        err = "Por favor ingrese para poder continuar."
+        return redirect(url_for('login',error=err))
+    else:
+        if session['admin'] == True:
+            if request.method == 'POST':
+                consulta = """
+                UPDATE Cliente
+                SET primerNombre ='{0}', segundoNombre='{1}', primerApellido='{2}',segundoApellido='{3}'
+                WHERE idCliente='{4}';
+                """.format(request.form['primerNombre'],request.form['segundoNombre'],request.form['primerApellido'],request.form['segundoApellido'],request.form['idCliente'])
+                cur = mysql.connection.cursor()
+                cur.execute(consulta)
+                mysql.connection.commit()
+                return redirect(url_for('cliente.tabla_clientes'))
+            else:
+                return render_template('empleado/home.html',session = session, error="No recibió nada para editar")
+        else:
+            return render_template('empleado/home.html',session = session, error="No tiene los permisos para acceder a esta página")
+
+
+
+#clientes
+@cliente.route('/tabla_clientes')
+def tabla_clientes():
+    if not 'admin' in session:
+        err = "Por favor ingrese para poder continuar."
+        return redirect(url_for('login',error=err))
+    else:
+        if session['admin'] == True:
+            cur = mysql.connection.cursor()
+            cur.execute('SELECT * FROM cliente ')
+            data = cur.fetchall()
+            print(data)
+            return render_template('admin/tabla_clientes.html',session = session,clientes=data)
+        else:
+            return render_template('empleado/home.html',session = session, error="No tiene los permisos para acceder a esta página")
+
+
+
+
+@cliente.route('/add_cliente', methods=['POST', 'GET'])
 def add_cliente():
-    print("Esto es un cambio")
-    if request.method == 'POST':
-        cedula = request.form['cedula']
-        nombre = request.form['nombre']
-        telefono = request.form['telefono']
-        cur = mysql.connection.cursor()
-        cur.execute('INSERT INTO Cliente (cedula,nombre,telefono) VALUES (%s,%s,%s)',
-                    (cedula, nombre, telefono))
-        mysql.connection.commit()
+    if not 'admin' in session:
+        err = "Por favor ingrese para poder continuar."
+        return redirect(url_for('login',error=err))
+    else:
+        if session['admin'] == True:
+            if request.method == 'POST':
+                cur = mysql.connection.cursor()
+                consulta = """INSERT INTO `Empleado` ( `primerNombre`, `segundoNombre`, `primerApellido`, `segundoApellido`) VALUES                   ('{0}', '{1}', '{2}', '{3}')""".format(request.form['primerNombre'],request.form['segundoNombre'], request.form['primerApellido'], request.form['segundoApellido'])
+                cur.execute(consulta)
+                mysql.connection.commit()
 
-        flash('Cliente agregado exitosamente')
-        return redirect(url_for(laborio.tabla_laboraio))
+                flash('Cliente agregado exitosamente')
+                return redirect(url_for('cliente.tabla_clientes'))
+                
+            else:
+                return render_template('admin/new_cliente.html',session = session)
+        else:
+            return render_template('empleado/home.html',session = session, error="No tiene los permisos para acceder a esta página")
 
-
-@cliente.route('/edit_cliente/<id>')
-def edit_cliente(id):
-    cur = mysql.connection.cursor()
-    cur.execute('SELECT * FROM Cliente WHERE cedula = {0}'.format(id))
-    data = cur.fetchall()
-    return render_template('edit-cliente.html', client=data[0])
 
 
 @cliente.route('/delete_cliente/<string:id>')
 def delete_cliente(id):
-    cur = mysql.connection.cursor()
-    cur.execute('DELETE FROM cliente WHERE cedula = {0}'.format(id))
-    mysql.connection.commit()
-    flash("Contacto removido", id)
-    return redirect(url_for('Index'))
+    if not 'admin' in session:
+        err = "Por favor ingrese para poder continuar."
+        return redirect(url_for('login',error=err))
+    else:
+        if session['admin'] == True:    
+            cur = mysql.connection.cursor()
+            cur.execute('DELETE FROM Cliente WHERE idCliente = {0}'.format(id))
+            mysql.connection.commit()
+            flash("Contacto removido", id)
+            return redirect(url_for('cliente.tabla_clientes'))
+        else:
+            return render_template('empleado/home.html',session = session, error="No tiene los permisos para acceder a esta página")
 
 
-@cliente.route('/update/<id>', methods=['POST'])
-def update_cliente(id):
-    if request.method == 'POST':
-        #cedula = request.form['cedula']
-        # if cedula == id:
-        nombre = request.form['nombre']
-        telefono = request.form['telefono']
-        cur = mysql.connection.cursor()
-        cur.execute(
-            'UPDATE Cliente SET nombre = %s,  WHERE cedula = %s', (nombre, telefono, id))
-        mysql.connection.commit()
-
-        flash('Cliente actualizado exitosamente')
-        return redirect(url_for('Index'))
 
