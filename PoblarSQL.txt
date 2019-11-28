@@ -59,3 +59,9 @@ INSERT INTO `telefonoLaboratorio` (`numero`, `Laboratorio_idLaboratorio`) VALUES
 INSERT INTO `Pedido` (`fechaCompra`, `valor`, `Empleado_cedula`) VALUES
 ('2018-01-01',3600,'2');
 
+INSERT INTO `Pedido` (`fechaCompra`, `valor`, `Empleado_cedula`) VALUES
+('2019-06-11',85600,'1');
+
+INSERT INTO `Pedido` (`fechaCompra`, `valor`, `Empleado_cedula`) VALUES
+('2019-10-24',98560,'2');
+
