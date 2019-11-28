@@ -106,18 +106,15 @@ def add_pedido():
 
                 print(request.form)
                 filas = int(request.form['contadorFilas'])
-                for i in range(1,filas):
+                for i in range(1,filas+1):
                     idProd = request.form['contadorProducto'+str(i)]
                     cantidad = request.form['cant'+str(i)]
-                    print(i," AAAAAA ", idProd," ",cantidad)
+                    
                     consulta = """
                     INSERT INTO `DetallePedido` (`cantidad`, `Pedido_idPedido`, `ProductoLaboratorio_idProductoLaboratorio`) VALUES
                     ({0}, '{1}', '{2}')""".format(cantidad,idPe,idProd)
-                    print(consulta)
                     cur.execute(consulta)
                     mysql.connection.commit()
-
-
 
                 return redirect(url_for('pedido.tabla_pedidos'))
             else:

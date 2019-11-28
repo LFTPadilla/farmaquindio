@@ -101,10 +101,10 @@
                                         <thead>
                                             <tr>
                                                 <th>Nombre</th>
+                                                <th>Presentacion</th>
                                                 <th>Laboratorio</th>
                                                 <th>Costo</th>
                                                 <th>Fecha <br> vencimiento</th>
-                                                <th>Presentacion</th>
                                                 <th>+</th>
                                             </tr>
                                         </thead>
@@ -114,10 +114,10 @@
                                             {% for prod in productosLab %}
                                             <tr>
                                                 <th>{{prod[0]}}</th>
-                                                <th>{{prod[1]}}</th>
-                                                <th>{{prod[2]}} </th>
-                                                <th>{{prod[3]}} </th>
                                                 <th>{{prod[4]}}</th>
+                                                <th>{{prod[1]}} </th>
+                                                <th>{{prod[2]}} </th>
+                                                <th>{{prod[3]}}</th>
                                                 <th>
                                                     <button  type="button" data-dismiss="modal" onclick="agregarProd('{{prod[0]}}','{{prod[3]}}',{{prod[2]}},{{prod[5]}})" class="btn btn-success btn-circle">
                                                         <i class="fas fa-check"></i>
@@ -164,7 +164,7 @@
 <script>
     let contador = 0;
     let f = new Date();
-    document.getElementById("fecha").value = f.getFullYear() + "/" +  (f.getMonth() + 1)  + "/" + f.getDate() +" 03:11:09" ;
+    document.getElementById("fecha").value = f.getFullYear() + "/" +  (f.getMonth() + 1)  + "/" + f.getDate() +" "+f.getHours() +":" + f.getMinutes() +":" + f.getSeconds();
 
     function agregarProd(nombreProd,fechaVen,valor,idProductoLaboratorio) {
         contador +=1;
