@@ -1,0 +1,156 @@
+{% extends "admin/base.html" %}
+
+{% block titulo %}Perfil pedido {% endblock %}
+
+{% block contenido %}
+
+<!-- Page Heading -->
+<h1 class="h3 mb-2 text-gray-800">Nuevo pedido</h1>
+<p class="mb-4">
+    En esta area podrá agregar un nuevo pedido
+</p>
+
+<!-- DataTales Example -->
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h4 class="m-0 font-weight-bold text-primary">Datos del pedido</h4>
+    </div>
+    <div class="card-body">
+        <form action="{{url_for('pedido.add_pedido')}}" method="post">
+            <div class="form-group row">
+                <label for="staticEmail" class="col-sm-3 col-form-label">Empleado</label>
+                <div class="col-sm-9">
+                    <input class="form-control" id="empleado" name="nombreEmpleado" type="text"
+                        value="{{session.primerNombre}} {{session.segundoNombre}}" readonly />
+                    <input class="form-control" name="cedula" type="hidden" value="{{session.cedula}}" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="fecha">Fecha de realización</label>
+                        <input class="form-control" id="fecha" name="fecha" type="text" readonly />
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="valor">Valor total del pedido</label>
+                        <input class="form-control" id="valor" name="valor" type="text" readonly />
+                    </div>
+                </div>
+            </div>
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h5 style="text-align:center;" class="m-0 font-weight-bold text-primary">Detalle del pedido</h5>
+                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#modalTelefonos"
+                        data-whatever="@getbootstrap">Agregar producto</button>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table style="text-align:center;" class="table table-bordered" id="dataTable" width="100%"
+                            cellspacing="0">
+                            <thead>
+                                <tr>
+                                    <th>Nombre producto</th>
+                                    <th>Valor</th>
+                                    <th>Cantidad</th>
+                                    <th>Fecha vencimiento</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal fade" id="modalTelefonos" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog" role="document">
+
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="tituloDialogo">Agregar un producto</h5>
+                        </div>
+
+                        <div class="modal-body">
+
+                            <form id="tabla">
+
+                                <div class="form-group">
+                                    <p></p>
+                                    <div class="col-sm-10">
+                                        <input class="form-control" id="numTelefono" placeholder="Ejm: 7365263">
+                                    </div>
+                                </div>
+
+                               <!-- AQUI LA TABLA DE LOS PRODUCTOS LABORATORIOS -->
+
+                            </form>
+
+                        </div>
+
+                        <div class="modal-footer">
+
+                            <div class="btn-toolbar" role="toolbar" aria-label="Toolbar with button groups">
+
+                                <div class="btn-group mr-2" role="group" aria-label="First group">
+                                    <button type="button" style="margin: 2px;" class="btn btn-outline-success"
+                                        onclick=guardar()>Agregar
+                                        telefono</button>
+                                    <button type="button" style="margin: 2px;"
+                                        class="btn btn-outline-info">Actualizar</button>
+                                    <button type="button" style="margin: 2px;"
+                                        class="btn btn-outline-primary">Eliminar</button>
+                                </div>
+
+                                <div class="btn-group" role="group" aria-label="Third group">
+                                    <button type="button" style="margin: 2px;" class="btn btn-outline-danger"
+                                        data-dismiss="modal">Cerrar</button>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn btn-success btn-icon-split" id="btnGuardar">
+                <span class="icon text-white-50">
+                    <i class="fas fa-check"></i>
+                </span>
+                <span class="text">
+                    <font style="vertical-align: inherit;">
+                        <font style="vertical-align: inherit;">Guardar</font>
+                    </font>
+                </span>
+            </button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
+
+
+
+{% block codeJS%}
+
+<script>
+
+    let f = new Date();
+    document.getElementById("fecha").value = f.getDate() + "/" + (f.getMonth() + 1) + "/" + f.getFullYear();
+
+
+
+</script>
+
+
+{% endblock %}

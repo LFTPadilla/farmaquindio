@@ -214,7 +214,7 @@ ENGINE = InnoDB;
 DROP TABLE IF EXISTS `farmaquindiodb`.`Pedido` ;
 
 CREATE TABLE IF NOT EXISTS `farmaquindiodb`.`Pedido` (
-  `idPedido` INT NOT NULL,
+  `idPedido` INT AUTO_INCREMENT NOT NULL,
   `fechaCompra` DATE NULL,
   `valor` DOUBLE NULL,
   `Empleado_cedula` VARCHAR(25) NOT NULL,

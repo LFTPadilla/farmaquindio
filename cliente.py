@@ -33,8 +33,7 @@ def perfil(id):
             if id == None:
                 return render_template('perfil.html',session = session,cliente=session)
             else:
-                return render_template('cliente/home.html',session = session, error="No tiene los permisos para acceder a esta página")
-        return render_template('tabla_clientes.html',session = session,empleado=session)
+                return render_template('empleado/home.html',session = session, error="No tiene los permisos para acceder a esta página")
             
 @cliente.route('/edit_perfil',methods=['POST'])
 def edit_perfil():
