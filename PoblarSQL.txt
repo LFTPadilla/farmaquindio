@@ -30,7 +30,7 @@ INSERT INTO `telefonoCliente` (`numero`, `Cliente_cedula`) VALUES
 ('3112520221', '99101408147');
 
 
-INSERT INTO `TipoProducto` (`idTipoProducto`, `nombre`) VALUES ('1', 'Medicamento');
+INSERT INTO `TipoProducto` (`idTipoProducto`, `nombre`) VALUES ('1', 'Medicamento');idoi
 INSERT INTO `TipoProducto` (`idTipoProducto`, `nombre`) VALUES ('2', 'Medicamento Especial');
 INSERT INTO `TipoProducto` (`idTipoProducto`, `nombre`) VALUES ('3', 'Producto Variado');
 
@@ -55,3 +55,7 @@ INSERT INTO `telefonoLaboratorio` (`numero`, `Laboratorio_idLaboratorio`) VALUES
 ('93849348', 123);
 INSERT INTO `telefonoLaboratorio` (`numero`, `Laboratorio_idLaboratorio`) VALUES
 ('93849318', 1234);
+
+INSERT INTO `Pedido` (`fechaCompra`, `valor`, `Empleado_cedula`) VALUES
+('2018-01-01',3600,'2');
+
