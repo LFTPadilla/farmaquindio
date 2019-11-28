@@ -86,16 +86,49 @@ def add_pedido():
     else:
         if session['admin'] == True:
             if request.method == 'POST':
+                cedula = request.form['cedula']
+                fecha = request.form['fecha']
+                valorPedido = request.form['valorTotalPedido']
+
                 cur = mysql.connection.cursor()
-                consulta = """INSERT INTO `pedido` (  idpedido,primerNombre, segundoNombre, primerApellido, segundoApellido) VALUES (NULL,'{0}', '{1}', '{2}', '{3}')""".format(request.form['primerNombre'],request.form['segundoNombre'], request.form['primerApellido'], request.form['segundoApellido'])
-                print (consulta)
+                
+                consulta = """
+                INSERT INTO `Pedido` (`idPedido`, `fechaCompra`, `valor`, `Empleado_cedula`) VALUES
+                (NULL,'{0}', '{1}', '{2}'); """.format(fecha,valorPedido,cedula)
                 cur.execute(consulta)
                 mysql.connection.commit()
-            
-                return redirect(url_for('pedido.tabla_pedidos'))
+
                 
+                consulta="SELECT idPedido FROM Pedido ORDER BY idPedido DESC LIMIT 1"
+                cur.execute(consulta)
+                idPe = cur.fetchall()[0][0]
+                
+
+                print(request.form)
+                filas = int(request.form['contadorFilas'])
+                for i in range(1,filas+1):
+                    idProd = request.form['contadorProducto'+str(i)]
+                    cantidad = request.form['cant'+str(i)]
+                    
+                    consulta = """
+                    INSERT INTO `DetallePedido` (`cantidad`, `Pedido_idPedido`, `ProductoLaboratorio_idProductoLaboratorio`) VALUES
+                    ({0}, '{1}', '{2}')""".format(cantidad,idPe,idProd)
+                    cur.execute(consulta)
+                    mysql.connection.commit()
+
+                return redirect(url_for('pedido.tabla_pedidos'))
             else:
-                return render_template('admin/new_pedido.html',session = session)
+                cur = mysql.connection.cursor()
+                consulta = """
+                SELECT pro.nombre,lab.nombre,prolab.costo,prolab.fechaVencimiento,prolab.presentacion,prolab.idProductoLaboratorio
+                FROM ProductoLaboratorio prolab
+                INNER JOIN Producto pro ON prolab.Producto_idProducto = pro.idProducto
+                INNER JOIN Laboratorio lab ON prolab.Laboratorio_idLaboratorio = lab.idLaboratorio
+                """
+                cur.execute(consulta)
+                data = cur.fetchall()
+                print(data)
+                return render_template('admin/new_pedido.html',session = session,productosLab=data)
         else:
             return render_template('empleado/home.html',session = session, error="No tiene los permisos para acceder a esta página")
 

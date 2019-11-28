@@ -40,6 +40,19 @@ def home():
         return redirect(url_for('login',error=err))
     else:
         if session['admin'] == True:
+            ventas={}
+            for i in range(1,13):
+                consulta = "SELECT SUM(valor) FROM `venta` WHERE fecha BETWEEN '2019-"+str(i)+"-01' AND '2019-"+str(i)+"-31'"
+                cur = mysql.connection.cursor()
+                cur.execute(consulta)
+                data = cur.fetchall()
+                if data[0][0]!=None:
+                    ventas[str(i)] = data[0]
+                else:
+                    ventas[str(i)] = "0"
+            print(ventas)
+
+
             return render_template('admin/home.html',session = session,error = error)
         else:
             return render_template('empleado/home.html',session = session,error = error)
