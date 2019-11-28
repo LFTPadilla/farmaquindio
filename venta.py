@@ -21,7 +21,7 @@ def add_venta():
         fecha = request.form['fecha']
         valor = request.form['valor']
         cur = mysql.connection.cursor()
-        cur.execute('INSERT INTO venta (idventa,fecha,valor) VALUES (%s,%s,%s)',
+        cur.execute('INSERT INTO Venta (idventa,fecha,valor) VALUES (%s,%s,%s)',
                     (venta, fecha, valor))
         mysql.connection.commit()
 
@@ -32,7 +32,7 @@ def add_venta():
 @venta.route('/edit_venta/<id>')
 def edit_venta(id):
     cur = mysql.connection.cursor()
-    cur.execute('SELECT * FROM venta WHERE idventa = {0}'.format(id))
+    cur.execute('SELECT * FROM Venta WHERE idventa = {0}'.format(id))
     data = cur.fetchall()
     return render_template('edit-venta.html', venta=data[0])
 
@@ -40,7 +40,7 @@ def edit_venta(id):
 @venta.route('/delete_venta/<string:id>')
 def delete_venta(id):
     cur = mysql.connection.cursor()
-    cur.execute('DELETE FROM cliente WHERE cedula = {0}'.format(id))
+    cur.execute('DELETE FROM Cliente WHERE cedula = {0}'.format(id))
     mysql.connection.commit()
     flash("Contacto removido", id)
     return redirect(url_for('Index'))
@@ -50,7 +50,7 @@ def delete_venta(id):
 @venta.route('/detalleventas')
 def detalle_ventas():
     cur = mysql.connection.cursor()
-    cur.execute('SELECT * FROM detalleventa ')
+    cur.execute('SELECT * FROM detalleVenta ')
     data = cur.fetchall()
     return render_template('detalleventas.html', detalleventas=data)
 
@@ -63,7 +63,7 @@ def add_detalleventa():
         fecha = request.form['fecha']
         valor = request.form['valor']
         cur = mysql.connection.cursor()
-        cur.execute('INSERT INTO venta (idventa,fecha,valor) VALUES (%s,%s,%s)',
+        cur.execute('INSERT INTO Venta (idventa,fecha,valor) VALUES (%s,%s,%s)',
                     (venta, fecha, valor))
         mysql.connection.commit()
 
@@ -74,6 +74,6 @@ def add_detalleventa():
 @venta.route('/edit_venta/<id>')
 def edit_detalle_venta(id):
     cur = mysql.connection.cursor()
-    cur.execute('SELECT * FROM venta WHERE idventa = {0}'.format(id))
+    cur.execute('SELECT * FROM Venta WHERE idventa = {0}'.format(id))
     data = cur.fetchall()
     return render_template('edit-venta.html', venta=data[0])

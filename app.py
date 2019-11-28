@@ -42,7 +42,7 @@ def home():
         if session['admin'] == True:
             ventas={}
             for i in range(1,13):
-                consulta = "SELECT SUM(valor) FROM `venta` WHERE fecha BETWEEN '2019-"+str(i)+"-01' AND '2019-"+str(i)+"-31'"
+                consulta = "SELECT SUM(valor) FROM `Venta` WHERE fecha BETWEEN '2019-"+str(i)+"-01' AND '2019-"+str(i)+"-31'"
                 cur = mysql.connection.cursor()
                 cur.execute(consulta)
                 data = cur.fetchall()
