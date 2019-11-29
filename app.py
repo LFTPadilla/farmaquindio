@@ -40,24 +40,63 @@ def home():
         return redirect(url_for('login',error=err))
     else:
         if session['admin'] == True:
-            ventas={}
-            for i in range(1,13):
-                consulta = "SELECT SUM(valor) FROM `venta` WHERE fecha BETWEEN '2019-"+str(i)+"-01' AND '2019-"+str(i)+"-31'"
-                cur = mysql.connection.cursor()
-                cur.execute(consulta)
-                data = cur.fetchall()
-                if data[0][0]!=None:
-                    ventas[str(i)] = data[0]
-                else:
-                    ventas[str(i)] = "0"
-            print(ventas)
-
-
-            return render_template('admin/home.html',session = session,error = error)
+            consulta = """
+            SELECT em.primerNombre,em.primerApellido,SUM(valor) FROM Empleado em 
+            INNER JOIN Venta ve ON em.cedula = ve.Empleado_cedula 
+            GROUP BY em.cedula
+            """
+            cur = mysql.connection.cursor()
+            cur.execute(consulta)
+            data = cur.fetchall()
+            print(data)
+            empleados = []
+            empleadosVentas= []
+            maxi =0
+            for emp in data:
+                empleados.append(str(emp[0]+" "+emp[1]))
+                empleadosVentas.append(emp[2])
+                num = float(emp[2])
+                if num > maxi:
+                    maxi = num
+            print(empleados, empleadosVentas)
+            ventas = reporteVentasMensuales()
+            return render_template('admin/home.html',session = session,error = error,ventas=ventas,
+            empleadosReporte=empleados,empleadosVentasReporte=empleadosVentas,maximaVenta=maxi)
         else:
             return render_template('empleado/home.html',session = session,error = error)
 
 
+def reporteTipoDetalleProducto():
+    consulta = """
+    SELECT tipo.nombre,SUM(cantidad) FROM DetalleVenta de
+    INNER JOIN ProductoLaboratorio prolab ON de.ProductoLaboratorio_idProductoLaboratorio = prolab.idProductoLaboratorio
+    INNER JOIN Producto pro ON pro.idProducto = prolab.idProductoLaboratorio
+    INNER JOIN TipoProducto tipo ON tipo.idTipoProducto = pro.idProducto
+    GROUP BY tipo.nombre;
+    """
+    cur = mysql.connection.cursor()
+    cur.execute(consulta)
+    data = cur.fetchall()
+
+    if data[0][0]!=None:
+        medicamentos = data[0][0]
+    else:
+        medicamentos = '0'
+
+def reporteVentasMensuales():
+    ventas=[]
+    for i in range(12):
+        consulta = "SELECT SUM(valor) FROM `Venta` WHERE fecha BETWEEN '2019-"+str(i+1)+"-01' AND '2019-"+str(i+1)+"-31'"
+        cur = mysql.connection.cursor()
+        cur.execute(consulta)
+        data = cur.fetchall()
+
+        if data[0][0]!=None:
+            ventas.append( data[0][0])
+            
+        else:
+            ventas.append(0)
+    return ventas
 
 @app.route('/login', methods=['POST','GET'])
 def login():

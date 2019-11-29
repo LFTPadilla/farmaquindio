@@ -70,7 +70,7 @@ def tabla_clientes():
             cur = mysql.connection.cursor()
             cur.execute('SELECT * FROM cliente ')
             data = cur.fetchall()
-            print(data)
+
             return render_template('admin/tabla_clientes.html',session = session,clientes=data)
         else:
             return render_template('empleado/home.html',session = session, error="No tiene los permisos para acceder a esta página")
@@ -88,7 +88,7 @@ def add_cliente():
             if request.method == 'POST':
                 cur = mysql.connection.cursor()
                 consulta = """INSERT INTO `Cliente` (  idCliente,primerNombre, segundoNombre, primerApellido, segundoApellido) VALUES (NULL,'{0}', '{1}', '{2}', '{3}')""".format(request.form['primerNombre'],request.form['segundoNombre'], request.form['primerApellido'], request.form['segundoApellido'])
-                print (consulta)
+
                 cur.execute(consulta)
                 mysql.connection.commit()
             

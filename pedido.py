@@ -74,10 +74,6 @@ def edit_pedido():
             return render_template('empleado/home.html',session = session, error="No tiene los permisos para acceder a esta página")
 
 
-
-
-
-
 @pedido.route('/add_pedido', methods=['POST', 'GET'])
 def add_pedido():
     if not 'admin' in session:
@@ -142,7 +138,12 @@ def delete_pedido(id):
     else:
         if session['admin'] == True:    
             cur = mysql.connection.cursor()
-            cur.execute('DELETE FROM pedido WHERE idpedido = {0}'.format(id))
+            consulta = """DELETE pe,de 
+            FROM pedido pe 
+            LEFT JOIN DetallePedido de 
+                ON pe.idPedido = de.Pedido_idPedido
+            WHERE pe.idPedido ='{0}' """.format(id);
+            cur.execute(consulta)
             mysql.connection.commit()
             flash("Contacto removido", id)
             return redirect(url_for('pedido.tabla_pedidos'))
