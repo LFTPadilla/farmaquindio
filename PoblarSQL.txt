@@ -5,49 +5,132 @@ INSERT INTO `Cliente` (`idCliente`, `primerNombre`, `segundoNombre`, `primerApel
 ('003', 'Luis', 'Fernando', 'Torres', 'Parada'),
 ('004', 'Juliana', NULL, 'Castañeda', 'Chaves'),
 ('005', 'Daniela', NULL, 'Lopez', 'Martines'),
-('006', 'Maria', 'Fernanda', 'Martin', 'Gomez'),
-('99101408147', 'Andres', 'Felipe', 'Montes', 'Giraldo');
+('006', 'Juan', '', 'Martin', 'Gomez'),
+('007', 'Jose', 'Luis', 'Gonzales', 'Garcia'),
+('008', 'Guadalupe', '', 'Fernandez', 'Rodriguez'),
+('009', 'Francisco', '', 'Sanchez', 'Lopes'),
+('010', 'Juan', 'Felipe', 'Jimenes', 'Gomez'),
+('011', 'Javier', '', 'Hernandez', 'Ruiz'),
+('012', 'Eduardo', '', 'Moreno', 'Diaz'),
+('013', 'Rafael', '', 'Alvarez', 'Muñoz'),
+('014', 'Maria', 'Fernanda', 'Martin', 'Gomez'),
+('015', 'Andres', 'Felipe', 'Montes', 'Giraldo');
 
-
-
---
 
 INSERT INTO `Empleado` (`cedula`, `primerNombre`, `segundoNombre`, `primerApellido`, `segundoApellido`, `email`, `password`) VALUES
-('1', 'Luis', 'Felipe', 'Tejada', 'Padilla', 'felipe@gmail.com', '1234'),
-('2', 'Maria', 'Alejandra', 'Caicedo', 'Chaves', 'maria@gmail.com', '1234'),
-('321516218', 'Fabio', 'Nelson', 'Padilla', 'Ramirez', 'fabio@gmail.com', '1234'),
-('652311812', 'Alejandra', NULL, 'Sarmiento', 'Cardenas', 'aleja@gmail.com', '1234');
+('1094977266', 'Luis', 'Felipe', 'Tejada', 'Padilla', 'felipe@gmail.com', '1234'),
+('1094978244', 'Maria', 'Alejandra', 'Caicedo', 'Chaves', 'maria@gmail.com', '1234'),
+('7529305', 'Fabio', 'Nelson', 'Padilla', 'Ramirez', 'fabio@gmail.com', '1234'),
+('29197693', 'Alejandra', NULL, 'Sarmiento', 'Cardenas', 'aleja@gmail.com', '1234'),
+('1094999999', 'Andrea', NULL, 'Garzon', 'Gonzales', 'andrea@gmail.com', '1234');
 
-INSERT INTO `Pedido` (`idPedido`, `fechaCompra`, `valor`, `Empleado_cedula`) VALUES
-(3, '2019-11-05', 40000, '1');
-
-
-
-INSERT INTO `telefonoCliente` (`numero`, `Cliente_cedula`) VALUES
-('3125126598', '001'),
-('3205102520', '002'),
-('300505021', '003'),
-('7388125', '005'),
-('3103978891', '006'),
-('3112520221', '99101408147');
-
-
-INSERT INTO `TipoProducto` (`idTipoProducto`, `nombre`) VALUES ('1', 'Medicamento');idoi
-INSERT INTO `TipoProducto` (`idTipoProducto`, `nombre`) VALUES ('2', 'Medicamento Especial');
-INSERT INTO `TipoProducto` (`idTipoProducto`, `nombre`) VALUES ('3', 'Producto Variado');
+INSERT INTO `TipoProducto` (`idTipoProducto`, `nombre`) VALUES 
+('1', 'Medicamento'),
+('2', 'Medicamento Especial'),
+('3', 'Producto Variado');
 
 INSERT INTO `Producto` (`idProducto`, `nombre`, `descripción`, `TipoProducto_idTipoProducto`) VALUES
 (2, 'Acetaminofen', 'Dolor General', 1),
-(3, 'Gel', 'Crema para cabello', 3),
-(4, 'Amoxicilina', 'Para la gripe', 2);
-
-
+(4, 'Amoxicilina', 'Para la gripe', 2),
+(5, 'Ranitidina', ' TRATAMIENTO DE ALTERACIONES CAUSADAS POR ÁCIDOS', 1),
+(6, 'Metoclopramida', 'PADECIMIENTOS FUNCIONALES DEL ESTÓMAGO E INTESTINO', 1),
+(7, 'Ondansetrón', 'ANTIEMÉTICOS Y ANTINAUSEOSOS', 1),
+(8, 'Metformina', 'DIABETES', 1),
+(9, 'Glimepirida', 'DIABETES', 1),
+(12, 'Repaglinida', 'DIABETES', 1),
+(10, 'Tocoferol', 'VITAMINAS', 1),
+(11, 'Retinol', 'VITAMINAS', 1),
+(13, 'Vitamina B1', 'VITAMINAS', 1),
+(14, 'Vitamina B6', 'VITAMINAS', 1),
+(15, 'Vitamina B12', 'VITAMINAS', 1),
+(16, 'Alprazolam', 'se utiliza para el tratamiento de los estados de ansiedad', 2),
+(17, 'Buprenorfina', ' Útil para el tratamiento de la adicción a otros opioides como la morfina y la heroína', 2),
+(18, 'Clobazam', 'ansiolítico ansioselectivo', 2),
+(19, 'Diazepam', 'actúa como modulador alostérico positivo de los receptores GABAA con propiedades ansiolíticas, miorrelajantes, anticonvulsivantes y sedantes', 2),
+(3, 'Gel EGO', 'Crema para cabello', 3),
+(21, 'Shampoo Sedal', 'Crema para cabello', 3),
+(22, 'Acondicionador Pantene', 'Crema para cabello', 3),
+(23, 'Protetor Solar UV', 'Cuidado de la piel', 3),
+(24, 'Crema umectante', 'Cuidado de la piel', 3),
+(25, 'Crema exfoliante', 'Cuidado de la piel', 3),
+(26, 'Talco antivacterial', 'Cuidado ed los pies', 3);
 
 
 INSERT INTO `Venta` (`idVenta`, `fecha`, `valor`, `Cliente_idCliente`, `Empleado_cedula`) VALUES
-(1, '2019-11-08', 15000, '001', '1'),
-(2, '2019-12-08', 25000, '001', '1'),
-(3, '2019-09-02', 80000, '002', '1');
+(1, '2019-11-08', 15000, '001', '1094977266'),
+(2, '2019-12-08', 25000, '002', '1094977266'),
+(3, '2019-01-02', 30000, '003', '1094977266'),
+(4, '2019-01-02', 40000, '004', '1094977266'),
+(5, '2019-01-02', 50000, '005', '1094977266'),
+(6, '2019-01-02', 60000, '006', '1094977266'),
+(7, '2019-01-02', 70000, '007', '1094977266'),
+(8, '2019-02-24', 75000, '008', '1094977266'),
+(9, '2019-02-24', 86000, '009', '1094977266'),
+(10, '2019-02-24', 36000, '010', '1094977266'),
+(11, '2019-02-24', 48000, '011', '1094978244'),
+(12, '2019-02-24', 95000, '012', '1094978244'),
+(13, '2019-02-24', 94000, '013', '1094978244'),
+(14, '2019-03-12', 21000, '014', '1094978244'),
+(15, '2019-03-12', 26000, '015', '1094978244'),
+(16, '2019-03-12', 84000, '001', '1094978244'),
+(17, '2019-03-12', 54000, '002', '1094978244'),
+(18, '2019-03-12', 26000, '003', '1094978244'),
+(19, '2019-03-12', 48000, '004', '1094978244'),
+(20, '2019-03-12', 15000, '005', '1094978244'),
+(21, '2019-03-12', 19000, '006', '1094978244'),
+(22, '2019-03-12', 95000, '007', '1094978244'),
+(23, '2019-04-25', 48000, '008', '1094978244'),
+(24, '2019-04-25', 84000, '009', '1094978244'),
+(25, '2019-04-25', 94000, '010', '1094978244'),
+(26, '2019-04-25', 54000, '011', '1094978244'),
+(27, '2019-04-25', 95000, '012', '1094978244'),
+(28, '2019-04-25', 121000, '013', '1094978244'),
+(29, '2019-04-25', 35000, '014', '7529305'),
+(30, '2019-05-21', 5000, '015', '7529305'),
+(31, '2019-05-21', 95000, '001', '7529305'),
+(32, '2019-05-21', 51000, '002', '7529305'),
+(33, '2019-05-21', 21000, '003', '7529305'),
+(34, '2019-05-21', 32000, '004', '7529305'),
+(35, '2019-05-21', 12000, '005', '7529305'),
+(36, '2019-05-21', 15000, '006', '7529305'),
+(37, '2019-06-20', 15000, '007', '7529305'),
+(38, '2019-06-20', 25000, '008', '7529305'),
+(39, '2019-06-20', 32000, '009', '7529305'),
+(40, '2019-06-20', 51000, '010', '7529305'),
+(41, '2019-06-20', 98000, '011', '7529305'),
+(42, '2019-06-20', 15000, '012', '7529305'),
+(43, '2019-06-20', 45000, '013', '7529305'),
+(44, '2019-07-28', 12000, '014', '29197693'),
+(45, '2019-07-28', 35000, '015', '29197693'),
+(46, '2019-07-28', 89000, '001', '29197693'),
+(47, '2019-07-28', 51000, '002', '29197693'),
+(48, '2019-07-28', 12000, '003', '29197693'),
+(49, '2019-09-18', 32000, '004', '29197693'),
+(50, '2019-09-18', 21000, '005', '29197693'),
+(51, '2019-09-18', 12000, '006', '29197693'),
+(52, '2019-09-18', 65000, '007', '29197693'),
+(53, '2019-09-18', 51000, '008', '29197693'),
+(54, '2019-09-18', 51000, '009', '29197693'),
+(55, '2019-10-15', 32000, '010', '29197693'),
+(56, '2019-10-15', 21000, '011', '29197693'),
+(57, '2019-10-15', 95000, '012', '29197693'),
+(58, '2019-10-15', 84000, '013', '29197693'),
+(59, '2019-10-15', 56000, '014', '29197693'),
+(60, '2019-10-15', 65000, '015', '29197693'),
+(61, '2019-11-15', 15000, '002', '29197693'),
+(61, '2019-11-15', 8000, '003', '29197693'),
+(63, '2019-11-15', 81000, '002', '29197693'),
+(62, '2019-11-15', 10000, '001', '29197693'),
+(64, '2019-11-15', 11000, '005', '29197693'),
+(65, '2019-11-15', 12000, '007', '29197693'),
+(66, '2019-12-18', 21000, '008', '1094999999'),
+(67, '2019-12-18', 32000, '009', '1094999999'),
+(68, '2019-12-18', 65000, '001', '1094999999'),
+(69, '2019-12-18', 10200, '002', '1094999999'),
+(70, '2019-12-18', 2000, '003', '1094999999'),
+(71, '2019-12-18', 6000, '004', '1094999999');
+
+
 
 INSERT INTO `Laboratorio` (`idLaboratorio`, `nombre`, `direccion`) VALUES
 (123, 'Laboratorios S.A', 'Cra 15 #4-5'),
@@ -56,16 +139,52 @@ INSERT INTO `Laboratorio` (`idLaboratorio`, `nombre`, `direccion`) VALUES
 (1236, 'LaSante', 'Cra 14 #4-5');
 
 
-INSERT INTO `productolaboratorio` (`costo`, `Producto_idProducto`, `Laboratorio_idLaboratorio`, `fechaVencimiento`, `presentacion`, `idProductoLaboratorio`) VALUES
-(15000, 2, 123, '2019-11-28', 'Frasco 30mm', 1),
-(11000, 2, 1234, '2019-11-28', 'Pastillas', 2),
-(5000, 4, 1235, '2019-11-28', 'Pastillas 30 mg', 5),
-(8500, 3, 1236, '2019-11-05', 'Tarro 300ml', 6);
-
 INSERT INTO `telefonoLaboratorio` (`numero`, `Laboratorio_idLaboratorio`) VALUES
 ('9384938', 123),
 ('93849348', 123),
 ('93849318', 1234);
+
+INSERT INTO `productolaboratorio` ( `idProductoLaboratorio`,`costo`, `Producto_idProducto`, `Laboratorio_idLaboratorio`, `fechaVencimiento`, `presentacion`) VALUES
+(1, 15000, 2, 123, '2019-11-28', 'Frasco 30mm'),
+(2, 11000, 2, 1234, '2019-11-28', 'Pastillas 25 mg'),
+(3, 5000, 4, 1235, '2019-11-28', 'Pastillas 30 mg'),
+(4, 8500, 3, 1236, '2019-11-05', 'Tarro 300ml'),
+(5, 15000,2 , 1235, '2019-12-5', 'Pastillas 25 mg'),
+(6, 25000,4 , 1235, '2019-12-6', 'Pastillas 25 mg'),
+(7, 30000,5 , 1235, '2019-12-7', 'Pastillas 25 mg'),
+(8, 40000,6 , 1235, '2019-12-8', 'Pastillas 25 mg'),
+(9, 50000, 7, 1235, '2019-12-9', 'Pastillas 25 mg'),
+(10, 60000,8 , 1235, '2019-12-10', 'Pastillas 25 mg'),
+(11, 70000,9 , 1235, '2019-12-11', 'Pastillas 25 mg'),
+(12, 75000,12 , 1235, '2019-12-12', 'Pastillas 25 mg'),
+(13, 86000,10 , 1235, '2019-12-13', 'Pastillas 25 mg'),
+(14, 36000,11 , 1235, '2019-12-14', 'Pastillas 25 mg'),
+(15, 48000,13 , 1235, '2019-12-15', 'Pastillas 25 mg'),
+(16, 95000,14 , 1235, '2019-12-16', 'Pastillas 25 mg'),
+(17, 94000,15 , 1235, '2019-12-17', 'Pastillas 25 mg'),
+(18, 21000,16 , 1235, '2019-12-18', 'Pastillas 25 mg'),
+(19, 26000,17 , 1235, '2019-12-19', 'Pastillas 25 mg'),
+(20, 84000,18 , 1235, '2019-12-20', 'Pastillas 25 mg'),
+(21, 54000,19 , 1235, '2019-12-21', 'Pastillas 25 mg'),
+(22, 26000,3 , 1235, '2019-12-22', 'Pastillas 25 mg'),
+(23, 48000,21 , 1235, '2019-12-23', 'Pastillas 25 mg'),
+(24, 15000,22 , 1235, '2019-12-24', 'Pastillas 25 mg'),
+(25, 19000,23 , 1235, '2019-12-25', 'Pastillas 25 mg'),
+(26, 95000,24 , 1235, '2019-12-26', 'Pastillas 25 mg'),
+(27, 48000,25 , 1235, '2019-12-27', 'Pastillas 25 mg'),
+(28, 84000,26 , 1235, '2019-12-28', 'Pastillas 25 mg'),
+(29, 94000,2 , 1235, '2019-12-29', 'Pastillas 25 mg'),
+(30, 54000,3 , 1235, '2019-12-30', 'Pastillas 25 mg'),
+(31, 95000,4 , 1235, '2019-12-31', 'Pastillas 25 mg'),
+(32, 12100,5 , 1235, '2019-12-02', 'Pastillas 25 mg'),
+(33, 35000,6 , 1235, '2019-12-03', 'Pastillas 25 mg'),
+(35, 5000, 7, 1235, '2019-12-05', 'Pastillas 25 mg'),
+(34, 95000,8 , 1235, '2019-12-04', 'Pastillas 25 mg'),
+(36, 51000,9 , 1235, '2019-12-06', 'Pastillas 25 mg'),
+(37, 21000,10 , 1235, '2019-12-07', 'Pastillas 25 mg'),
+(38, 32000, 11, 1235, '2019-12-08', 'Pastillas 25 mg'),
+(39, 1000,12 , 1235, '2019-12-09', 'Pastillas 25 mg');
+
 
 INSERT INTO `Pedido` (`fechaCompra`, `valor`, `Empleado_cedula`) VALUES
 ('2018-01-01',3600,'2');
