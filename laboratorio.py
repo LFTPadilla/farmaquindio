@@ -3,9 +3,8 @@ from flask import Flask, render_template, request, redirect, url_for, flash, Blu
 laboratorio = Blueprint('laboratorio', __name__)
 
 
+
 # acciones laboratorio
-
-
 @laboratorio.route('/tabla_laboratorios')
 def laboratorios():
     print("entro laboratorios")
