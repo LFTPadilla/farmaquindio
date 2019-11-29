@@ -68,7 +68,7 @@ def tabla_clientes():
     else:
         if session['admin'] == True:
             cur = mysql.connection.cursor()
-            cur.execute('SELECT * FROM cliente ')
+            cur.execute('SELECT * FROM Cliente ')
             data = cur.fetchall()
 
             return render_template('admin/tabla_clientes.html',session = session,clientes=data)

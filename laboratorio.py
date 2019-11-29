@@ -121,6 +121,7 @@ def perfilLab(id):
                 laboratorio['direccion'] = data[2]
 
                 telefonos = agendaTelefonica(id)
+                print(telefonos)
                 return render_template('admin/perfilLab.html', session=app.session, laboratorio=laboratorio, telefonos=telefonos)
 
         return render_template('admin/perfilLab.html', session=app.session, laboratorio=app.session, telefonos=telefonos)
@@ -133,4 +134,4 @@ def agendaTelefonica(id):
         'SELECT * FROM telefonoLaboratorio WHERE Laboratorio_idLaboratorio="{0}"'.format(id))
     data = cursor.fetchall()
     print('los datos: ' ,data)
-    return data
+    return data[0]

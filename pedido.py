@@ -35,7 +35,7 @@ def pedidoid(id):
             if id != None:
                 cli={}
                 cur = mysql.connection.cursor()
-                cur.execute('SELECT * FROM pedido WHERE idpedido="{0}"'.format(id))
+                cur.execute('SELECT * FROM Pedido WHERE idpedido="{0}"'.format(id))
                 data = cur.fetchall()
                 print(data)
                 if len(data)>0:
@@ -60,7 +60,7 @@ def edit_pedido():
         if session['admin'] == True:
             if request.method == 'POST':
                 consulta = """
-                UPDATE pedido
+                UPDATE Pedido
                 SET primerNombre ='{0}', segundoNombre='{1}', primerApellido='{2}',segundoApellido='{3}'
                 WHERE idpedido='{4}';
                 """.format(request.form['primerNombre'],request.form['segundoNombre'],request.form['primerApellido'],request.form['segundoApellido'],request.form['idpedido'])

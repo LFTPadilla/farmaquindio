@@ -33,12 +33,12 @@
 
                         <label for="nom" class="col-sm-2 col-form-label">Nombre laboratorio</label>
                         <div class="col-sm-3">
-                            <input class="form-control" id="nombre" placeholder="Ejm: laboratorios S.A">
+                            <input class="form-control" id="nombre" name="nombre" placeholder="Ejm: laboratorios S.A">
                         </div>
 
                         <label for="id" class="col-sm-2 col-form-label">Código laboratorio</label>
                         <div class="col-sm-2">
-                            <input class="form-control" id="idLaboratorio" placeholder="Ejm: 12345">
+                            <input class="form-control" id="idLaboratorio" name="idLaboratorio" placeholder="Ejm: 12345">
                         </div>
 
                     </div>
@@ -47,7 +47,7 @@
 
                         <label for="dir" class="col-sm-2 col-form-label">Dirección</label>
                         <div class="col-sm-3">
-                            <input class="form-control" id="direccion" placeholder="Ejm: Cra. 14 #4-5">
+                            <input class="form-control" id="direccion" name="direccion" placeholder="Ejm: Cra. 14 #4-5">
                         </div>
                         <div class="col-sm-6">
                             <button type="button" onclick="ponerNombre()" class="btn btn-primary" data-toggle="modal"
@@ -78,7 +78,7 @@
 
                                 <div class="modal-body">
 
-                                    <form id="tabla">
+                                    <form id="tabla" name="tabla">
 
                                         <div class="form-group">
                                             <p id="lab"></p>
