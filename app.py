@@ -21,13 +21,14 @@ from laboratorio import laboratorio as laboratorio_blueprint
 from empleado import empleado as empleado_blueprint
 from venta import venta as venta_blueprint
 from pedido import pedido as pedido_blueprint
+from producto import producto as producto_blueprint
 
 app.register_blueprint(cliente_blueprint)
 app.register_blueprint(laboratorio_blueprint)
 app.register_blueprint(empleado_blueprint)
 app.register_blueprint(venta_blueprint)
 app.register_blueprint(pedido_blueprint)
-
+app.register_blueprint(producto_blueprint)
 
 @app.route('/',methods=['POST','GET'])
 def home():
