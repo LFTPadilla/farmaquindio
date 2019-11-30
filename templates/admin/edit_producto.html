@@ -9,7 +9,7 @@
 <!-- Page Heading -->
 <h1 class="h3 mb-2 text-gray-800">Producto</h1>
 <p class="mb-4">
-    En esta area podrá encontrar datos relacionados al perfil de Producto{{producto.nombre}}
+    En esta area podrá encontrar datos relacionados al perfil de {{producto.nombre}}
 </p>
 
 <!-- DataTales Example -->
@@ -18,7 +18,7 @@
         <h6 class="m-0 font-weight-bold text-primary">Datos del Producto</h6>
     </div>
     <div class="card-body">
-        <form action="{{url_for('Producto.edit_perfil')}}" method="post">
+        <form action="{{url_for('Producto.edit_perfilPro')}}" method="post">
            
            
             <div class="row">
@@ -45,7 +45,7 @@
                 <span class="icon text-white-50">
                     <i class="fas fa-flag"></i>
                 </span>
-                <span class="text"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Editar cliente</font></font></span>
+                <span class="text"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Editar producto</font></font></span>
             </button>
            
      

@@ -1,31 +1,20 @@
+import app
 from flask import Flask, render_template, request, redirect, url_for, flash,Blueprint
 producto = Blueprint('producto',__name__)
 from app import mysql,session
 
-
-
-# productos
-@producto.route('/productos')
-def productos():
-    cur = mysql.connection.cursor()
-    cur.execute('SELECT * FROM producto ')
-    data = cur.fetchall()
-    return render_template('productos.html', productos=data)
-
-
-
-@producto.route('/perfil/<id>')
-def perfil(id):
+@producto.route('/perfilPro/<id>')
+def perfilPro(id):
     if not 'admin' in session:
         err = "Por favor ingrese para poder continuar."
         return redirect(url_for('login',error=err))
     else:
-        if session['admin'] == True:
+        if app.session['admin'] == True:
 
             if id != None:
                 print("Entron 3")
                 pro={}
-                cur = mysql.connection.cursor()
+                cur = app.mysql.connection.cursor()
                 cur.execute('SELECT * FROM Producto WHERE idProducto="{0}"'.format(id))
                 data = cur.fetchall()
                 print(data)
@@ -34,16 +23,16 @@ def perfil(id):
                     pro['idProducto'] = data[0]
                     pro['nombre'] = data[1]
                     pro['descripcion'] = data[2]
-                    return render_template('admin/edit_producto.html',session = session,producto=pro)
+                    return render_template('admin/perfilPro.html',session = app.session,producto=pro)
         else:
             print("Entron 4")
             if id == None:
-                return render_template('perfil.html',session = session,producto=session)
+                return render_template('perfil.html',session = app.session,producto=app.session)
             else:
-                return render_template('empleado/home.html',session = session, error="No tiene los permisos para acceder a esta página")
+                return render_template('empleado/home.html',session = app.session, error="No tiene los permisos para acceder a esta página")
             
-@producto.route('/edit_perfil',methods=['POST'])
-def edit_perfil():
+@producto.route('/edit_producto',methods=['POST'])
+def edit_producto():
     if not 'admin' in session:
         err = "Por favor ingrese para poder continuar."
         return redirect(url_for('login',error=err))
@@ -54,48 +43,70 @@ def edit_perfil():
                 UPDATE Producto
                 SET nombre ='{0}', descripcion='{1}'
                 WHERE idproducto='{2}';
-                """.format(request.form['nombre'],request.form['descripcion'],request.form['idproducto'])
+                """.format(request.form['nombre'],request.form['descripcion'],request.form['idProducto'])
                 cur = mysql.connection.cursor()
                 cur.execute(consulta)
                 mysql.connection.commit()
-                return redirect(url_for('producto.tabla_producto'))
+                return redirect(url_for('producto.tabla_productos'))
             else:
                 return render_template('empleado/home.html',session = session, error="No recibió nada para editar")
         else:
             return render_template('empleado/home.html',session = session, error="No tiene los permisos para acceder a esta página")
 
+@producto.route('/tabla_productos')
+def tabla_productos():
+    if not 'admin' in session:
+        err = "Por favor ingrese para poder continuar."
+        return redirect(url_for('login',error=err))
+    else:
+        if session['admin'] == True:
+            cur = mysql.connection.cursor()
+            cur.execute('SELECT * FROM Producto ')
+            data = cur.fetchall()
 
-@producto.route('/add_producto', methods=['POST'])
+            return render_template('admin/tabla_productos.html',session = session,productos=data)
+        else:
+            return render_template('empleado/home.html',session = session, error="No tiene los permisos para acceder a esta página")
+
+
+@producto.route('/add_producto', methods=['POST','GET'])
 def add_producto():
+     if not 'admin' in session:
+        err = "Por favor ingrese para poder continuar."
+        return redirect(url_for('login',error=err))
+     else:
+        if session['admin'] == True:
+            if request.method == 'POST':
+                cur = mysql.connection.cursor()
+                consulta = """INSERT INTO `Producto` (  idProducto,nombre, descripcion) VALUES (NULL,'{0}', '{1}')""".format(request.form['nombre'],request.form['descripcion'])
 
-    if request.method == 'POST':
-        producto = request.form['idproducto']
-        nombre = request.form['nombre']
-        descripcion = request.form['descripcion']
-        cur = mysql.connection.cursor()
-        cur.execute('INSERT INTO Producto (idproducto,nombre,descripcion) VALUES (%s,%s,%s)',
-                    (producto, nombre, descripcion))
-        mysql.connection.commit()
-
-        flash('Producto agregado exitosamente')
-        return redirect(url_for('empledo/home'))
+                cur.execute(consulta)
+                mysql.connection.commit()
+            
+                return redirect(url_for('producto.tabla_productos'))
+                
+            else:
+                return render_template('admin/new_producto.html',session = session)
+        else:
+            return render_template('empleado/home.html',session = session, error="No tiene los permisos para acceder a esta página")
 
 
-@producto.route('/edit_producto/<id>')
-def edit_producto(id):
-    cur = mysql.connection.cursor()
-    cur.execute('SELECT * FROM Producto WHERE idproducto = {0}'.format(id))
-    data = cur.fetchall()
-    return render_template('edit_producto.html', producto=data[0])
 
 
 @producto.route('/delete_producto/<string:id>')
 def delete_producto(id):
-    cur = mysql.connection.cursor()
-    cur.execute('DELETE FROM producto WHERE idproducto = {0}'.format(id))
-    mysql.connection.commit()
-    flash("Producto removido", id)
-    return redirect(url_for('Index'))
+    print("entro delete pro")
+    if not 'admin' in app.session:
+        err = "Por favor ingrese para poder continuar."
+        return redirect(url_for('login', error=err))
+    else:
+        if session['admin'] == True:
+            cursor = app.mysql.connection.cursor()
+            cursor.execute(
+                'DELETE FROM Producto WHERE idProducto = {0}' .format(id))
+            app.mysql.connection.commit()
+            flash('Producto borrado correctamente')
+            return redirect(url_for('/tabla_productos'))
 
 
 # Detalle productos
