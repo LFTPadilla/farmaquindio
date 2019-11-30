@@ -35,12 +35,12 @@ def pedidoid(id):
             if id != None:
                 cli={}
                 cur = mysql.connection.cursor()
-                cur.execute('SELECT * FROM Pedido WHERE idpedido="{0}"'.format(id))
+                cur.execute('SELECT * FROM Pedido WHERE idPedido="{0}"'.format(id))
                 data = cur.fetchall()
                 print(data)
                 if len(data)>0:
                     data = data[0]
-                    cli['idpedido'] = data[0]
+                    cli['idPedido'] = data[0]
                     cli['primerNombre'] = data[1]
                     cli['segundoNombre'] = data[2]
                     

@@ -67,7 +67,7 @@ def laboratorioId(id):
 
                     return render_template('admin/perfilLab.html', session=session, laboratorio=cli)
             else:
-                return redirect(url_for('laboratorio.tabla_pedidos'))
+                return redirect(url_for('laboratorio.tabla_laboratorios'))
         else:
             return render_template('empleado/home.html', session=session, error="No tiene los permisos para acceder a esta página")
 
