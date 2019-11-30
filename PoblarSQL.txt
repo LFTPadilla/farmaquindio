@@ -144,7 +144,7 @@ INSERT INTO `telefonoLaboratorio` (`numero`, `Laboratorio_idLaboratorio`) VALUES
 ('93849348', 123),
 ('93849318', 1234);
 
-INSERT INTO `productolaboratorio` ( `idProductoLaboratorio`,`costo`, `Producto_idProducto`, `Laboratorio_idLaboratorio`, `fechaVencimiento`, `presentacion`) VALUES
+INSERT INTO `ProductoLaboratorio` ( `idProductoLaboratorio`,`costo`, `Producto_idProducto`, `Laboratorio_idLaboratorio`, `fechaVencimiento`, `presentacion`) VALUES
 (1, 15000, 2, 123, '2019-11-28', 'Frasco 30mm'),
 (2, 11000, 2, 1234, '2019-11-28', 'Pastillas 25 mg'),
 (3, 5000, 4, 1235, '2019-11-28', 'Pastillas 30 mg'),
@@ -187,11 +187,21 @@ INSERT INTO `productolaboratorio` ( `idProductoLaboratorio`,`costo`, `Producto_i
 
 
 INSERT INTO `Pedido` (`fechaCompra`, `valor`, `Empleado_cedula`) VALUES
-('2018-01-01',3600,'2');
+('2018-01-01',36000,'1094977266');
 
 INSERT INTO `Pedido` (`fechaCompra`, `valor`, `Empleado_cedula`) VALUES
-('2019-06-11',85600,'1');
+('2019-06-11',85600,'7529305');
 
 INSERT INTO `Pedido` (`fechaCompra`, `valor`, `Empleado_cedula`) VALUES
-('2019-10-24',98560,'2');
+('2019-10-24',98560,'7529305');
+
+INSERT INTO `Pedido` (`fechaCompra`, `valor`, `Empleado_cedula`) VALUES
+('2019-10-15',756300,'1094999999');
+
+INSERT INTO `Pedido` (`fechaCompra`, `valor`, `Empleado_cedula`) VALUES
+('2019-08-15',867000,'29197693');
+
+INSERT INTO `Pedido` (`fechaCompra`, `valor`, `Empleado_cedula`) VALUES
+('2019-09-15',650000,'29197693');
+
 
