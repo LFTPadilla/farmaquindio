@@ -23,13 +23,11 @@ def perfilPro(id):
                     pro['idProducto'] = data[0]
                     pro['nombre'] = data[1]
                     pro['descripcion'] = data[2]
-                    return render_template('admin/perfilPro.html',session = app.session,producto=pro)
+                    return render_template('admin/edit_producto.html',session = app.session,producto=pro)
+                else:
+                    return render_template('admin/tabla_productos.html',session = app.session,producto=pro)
         else:
-            print("Entron 4")
-            if id == None:
-                return render_template('perfil.html',session = app.session,producto=app.session)
-            else:
-                return render_template('empleado/home.html',session = app.session, error="No tiene los permisos para acceder a esta página")
+            return render_template('empleado/home.html',session = app.session, error="No tiene los permisos para acceder a esta página")
             
 @producto.route('/edit_producto',methods=['POST'])
 def edit_producto():
@@ -92,7 +90,8 @@ def add_producto():
 
 
 
-
+# Funciona el delete mientras no tenga un productoLaboratorio asociado. En caso de que lo tenga toca borrar primero
+# productoLaboratorio para que funcione, si eso pasaba, el de ventas tambien esta presentando problemas
 @producto.route('/delete_producto/<string:id>')
 def delete_producto(id):
     print("entro delete pro")
@@ -105,8 +104,8 @@ def delete_producto(id):
             cursor.execute(
                 'DELETE FROM Producto WHERE idProducto = {0}' .format(id))
             app.mysql.connection.commit()
-            flash('Producto borrado correctamente')
-            return redirect(url_for('/tabla_productos'))
+            
+            return redirect(url_for('producto.tabla_productos'))
 
 
 # Detalle productos
