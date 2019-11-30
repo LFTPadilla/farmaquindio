@@ -123,7 +123,7 @@ def login():
             session['segundoApellido'] = data[4]
             
 
-            if request.form['email'] == 'felipe@gmail.com' and request.form['password'] == '1234':
+            if request.form['email'] == 'felipe@gmail.com' or request.form['email'] == 'maria@gmail.com':
                 session['admin'] = True
             else:
                 session['admin'] = False
