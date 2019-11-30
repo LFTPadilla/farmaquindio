@@ -79,28 +79,36 @@ def delete_laboratorio(id):
         err = "Por favor ingrese para poder continuar."
         return redirect(url_for('login', error=err))
     else:
-        if request.method == 'POST':
-            cursor = mysql.connection.cursor()
-            cursor.execute(
-                'DELETE FROM Laboratorio WHERE idLaboratorio = {0}' .format(id))
+        if session['admin'] == True:
+            cur = mysql.connection.cursor()
+            cur.execute('DELETE FROM Laboratorio WHERE idLaboratorio = {0}'.format(id))
             mysql.connection.commit()
-            flash('Laboratorio borrado correctamente')
-            return redirect(url_for('/tabla_laboratorios'))
+            flash("Laboratorio removido correctamente", id)
+            return redirect(url_for('laboratorio.tabla_laboratorios'))
+        else:
+            return render_template('empleado/home.html', session=session, error="No tiene los permisos para acceder a esta página")
 
-@laboratorio.route('/edit_laboratorio/<string:id>')
-def edit_laboratorio(id):
+
+@laboratorio.route('/edit_laboratorio', methods=['POST', 'GET'])
+def edit_laboratorio():
+    print("entro edit lab")
     if not 'admin' in session:
         err = "Por favor ingrese para poder continuar."
         return redirect(url_for('login', error=err))
     else:
-        if request.method == 'POST':
-            print("entro edit lab")
-            cursor = mysql.connection.cursor()
-            cursor.execute(
-                'UPDATE Laboratorio SET nombre = "{0}", direccion ="{1}" '.format(request.form['nombre'], request.form['direccion']))
-            mysql.connection.commit()
-
         if session['admin'] == True:
-            return redirect(url_for('laboratorio.tabla_laboratorios'))
+            if request.method == 'POST':
+                consulta = """
+                UPDATE Laboratorio
+                SET nombre ='{0}', direccion='{1}'
+                WHERE idLaboratorio='{2}';
+                """.format(request.form['nombre'], request.form['direccion'], request.form['idLaboratorio'])
+                cur = mysql.connection.cursor()
+                cur.execute(consulta)
+                mysql.connection.commit()
+                flash("Laboratorio actualizado correctamente")
+                return redirect(url_for('laboratorio.tabla_laboratorios'))
+            else:
+                return render_template('admin/home.html', session=session, error="No recibió nada para editar")
         else:
-            return redirect(url_for('laboratorio.perfilLab'))
+            return render_template('empleado/home.html', session=session, error="No tiene los permisos para acceder a esta página")
