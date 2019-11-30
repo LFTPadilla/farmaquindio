@@ -142,7 +142,7 @@ def delete_pedido(id):
             FROM pedido pe 
             LEFT JOIN DetallePedido de 
                 ON pe.idPedido = de.Pedido_idPedido
-            WHERE pe.idPedido ='{0}' """.format(id)
+            WHERE pe.idPedido ={0} """.format(id)
             cur.execute(consulta)
             mysql.connection.commit()
             flash("Contacto removido", id)

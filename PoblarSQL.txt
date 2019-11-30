@@ -29,7 +29,7 @@ INSERT INTO `TipoProducto` (`idTipoProducto`, `nombre`) VALUES
 ('2', 'Medicamento Especial'),
 ('3', 'Producto Variado');
 
-INSERT INTO `Producto` (`idProducto`, `nombre`, `descripción`, `TipoProducto_idTipoProducto`) VALUES
+INSERT INTO `Producto` (`idProducto`, `nombre`, `descripcion`, `TipoProducto_idTipoProducto`) VALUES
 (2, 'Acetaminofen', 'Dolor General', 1),
 (4, 'Amoxicilina', 'Para la gripe', 2),
 (5, 'Ranitidina', ' TRATAMIENTO DE ALTERACIONES CAUSADAS POR ÁCIDOS', 1),
