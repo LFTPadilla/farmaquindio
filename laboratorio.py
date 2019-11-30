@@ -1,136 +1,106 @@
-import app
+from app import mysql, session
 from flask import Flask, render_template, request, redirect, url_for, flash, Blueprint
 laboratorio = Blueprint('laboratorio', __name__)
 
 
-
 # acciones laboratorio
 @laboratorio.route('/tabla_laboratorios')
-def laboratorios():
-    print("entro laboratorios")
-    cursor = app.mysql.connection.cursor()
-    cursor.execute('SELECT * FROM Laboratorio')
-    data = cursor.fetchall()
-    print(data)
-    return render_template('admin/laboratorios.html', laboratorios=data)
-
-
-@laboratorio.route('/tabla_add_laboratorio', methods=['POST', 'GET'])
-def add_laboratorio():
-    if not 'admin' in app.session:
+def tabla_laboratorios():
+    if not 'admin' in session:
         err = "Por favor ingrese para poder continuar."
         return redirect(url_for('login', error=err))
     else:
-        if app.session['admin'] == True:
+        if session['admin'] == True:
+            cur = mysql.connection.cursor()
+            cur.execute('SELECT * FROM Laboratorio ')
+            data = cur.fetchall()
+
+            return render_template('admin/tabla_laboratorios.html', session=session, laboratorios=data)
+        else:
+            return render_template('empleado/home.html', session=session, error="No tiene los permisos para acceder a esta página")
+
+
+@laboratorio.route('/add_laboratorio', methods=['POST', 'GET'])
+def add_laboratorio():
+    if not 'admin' in session:
+        err = "Por favor ingrese para poder continuar."
+        return redirect(url_for('login', error=err))
+    else:
+        if session['admin'] == True:
             if request.method == 'POST':
                 print("entro add laboratorio")
-                cursor = app.mysql.connection.cursor()
-                cursor.execute(
-                    'SELECT * FROM Laboratorio WHERE idLaboratorio="{0}" OR direccion="{1}" '.format(request.form['idLaboratorio'], request.form['direccion']))
-                data = cursor.fetchall()
-                print(' esto entra: ', data)
+                cursor = mysql.connection.cursor()
 
-                if len(data) == 0:
+                consulta = """INSERT INTO `Laboratorio` ( idLaboratorio, nombre, direccion) VALUES (NULL,'{0}', '{1}' )""".format(
+                    request.form['nombre'], request.form['direccion'])
 
-                    idLaboratorio = request.form['idLaboratorio']
-                    nombre = request.form['nombre']
-                    direccion = request.form['direccion']
+                cursor.execute(consulta)
+                mysql.connection.commit()
 
-                    # se obtienen todas las filas de la tabla
-                    filas = request.form['tabla'].getElementById(
-                        "tablaLista").getElementsByTagName("TR")
-
-                    # se itera en cada una de las filas almacenadas
-                    for fila in filas:
-                        telefono = fila.getElementsByTagName("td")[1]
-                        print("hola" + telefono.text)
-                        cursor.execute(
-                            'INSERT INTO telefonoLaboratorio (numero, Laboratorio_idLaboratorio) VALUES (%s,%s)', (telefono.text, idLaboratorio))
-                        app.mysql.connection.commit()
-
-                    cursor.execute('INSERT INTO Laboratorio (idLaboratorio, nombre, direccion) VALUES (%s, %s, %s)',
-                                   (idLaboratorio, nombre, direccion))
-                    app.mysql.connection.commit()
-
-                    flash('Laboratorio agregado correctamente')
-                    return redirect(url_for('/tabla_laboratorios'))
-
-                else:
-                    error = 'El codigo o la direccion ya se encuentran registrados'
-                    return render_template('admin/tabla_laboratorios.html', error=error)
+                return redirect(url_for('laboratorio.tabla_laboratorios'))
 
             else:
-                return render_template('admin/tabla_laboratorios.html', session=app.session)
+                return render_template('admin/new_laboratorio.html', session=session)
         else:
-            return render_template('empleado/home.html', session=app.session, error="No tiene los permisos para acceder a esta página")
+            return render_template('empleado/home.html', session=session, error="No tiene los permisos para acceder a esta página")
 
 
-@laboratorio.route('/edit_laboratorio/<string:id>')
-def edit_laboratorio(id):
-    if not 'admin' in app.session:
+@laboratorio.route('/laboratorio/<id>')
+def laboratorioId(id):
+    if not 'admin' in session:
         err = "Por favor ingrese para poder continuar."
         return redirect(url_for('login', error=err))
     else:
-        if request.method == 'POST':
-            print("entro edit lab")
-            cursor = app.mysql.connection.cursor()
-            cursor.execute(
-                'UPDATE Laboratorio SET nombre = "{0}", direccion ="{1}" '.format(request.form['nombre'], request.form['direccion']))
-            app.mysql.connection.commit()
+        if session['admin'] == True:
+            if id != None:
+                cli = {}
+                cur = mysql.connection.cursor()
+                cur.execute(
+                    'SELECT * FROM Laboratorio WHERE idLaboratorio="{0}"'.format(id))
+                data = cur.fetchall()
+                print(data)
+                if len(data) > 0:
+                    data = data[0]
+                    cli['idLaboratorio'] = data[0]
+                    cli['nombre'] = data[1]
+                    cli['direccion'] = data[2]
 
-        if app.session['admin'] == True:
-            return redirect(url_for('laboratorio.tabla_laboratorios'))
+                    return render_template('admin/perfilLab.html', session=session, laboratorio=cli)
+            else:
+                return redirect(url_for('laboratorio.tabla_pedidos'))
         else:
-            return redirect(url_for('laboratorio.perfilLab'))
+            return render_template('empleado/home.html', session=session, error="No tiene los permisos para acceder a esta página")
 
 
 @laboratorio.route('/delete_laboratorio/<string:id>')
 def delete_laboratorio(id):
     print("entro delete lab")
-    if not 'admin' in app.session:
+    if not 'admin' in session:
         err = "Por favor ingrese para poder continuar."
         return redirect(url_for('login', error=err))
     else:
         if request.method == 'POST':
-            cursor = app.mysql.connection.cursor()
+            cursor = mysql.connection.cursor()
             cursor.execute(
                 'DELETE FROM Laboratorio WHERE idLaboratorio = {0}' .format(id))
-            app.mysql.connection.commit()
+            mysql.connection.commit()
             flash('Laboratorio borrado correctamente')
             return redirect(url_for('/tabla_laboratorios'))
 
-
-@laboratorio.route('/perfilLab', defaults={'id': None})
-@laboratorio.route('/perfilLab/<string:id>')
-def perfilLab(id):
-    if(not 'admin' in app.session):
-        err = "Por favor ingrese antes de continuar"
+@laboratorio.route('/edit_laboratorio/<string:id>')
+def edit_laboratorio(id):
+    if not 'admin' in session:
+        err = "Por favor ingrese para poder continuar."
         return redirect(url_for('login', error=err))
     else:
-        if id != None:
-            laboratorio = {}
-            if app.session['admin'] == True:
-                cursor = app.mysql.connection.cursor()
-                cursor.execute(
-                    'SELECT * FROM Laboratorio WHERE idLaboratorio="{0}"'.format(id))
-                data = cursor.fetchall()[0]
+        if request.method == 'POST':
+            print("entro edit lab")
+            cursor = mysql.connection.cursor()
+            cursor.execute(
+                'UPDATE Laboratorio SET nombre = "{0}", direccion ="{1}" '.format(request.form['nombre'], request.form['direccion']))
+            mysql.connection.commit()
 
-                laboratorio['idLaboratorio'] = data[0]
-                laboratorio['nombre'] = data[1]
-                laboratorio['direccion'] = data[2]
-
-                telefonos = agendaTelefonica(id)
-                print(telefonos)
-                return render_template('admin/perfilLab.html', session=app.session, laboratorio=laboratorio, telefonos=telefonos)
-
-        return render_template('admin/perfilLab.html', session=app.session, laboratorio=app.session, telefonos=telefonos)
-
-
-def agendaTelefonica(id):
-    print("entro agenda")
-    cursor = app.mysql.connection.cursor()
-    cursor.execute(
-        'SELECT * FROM telefonoLaboratorio WHERE Laboratorio_idLaboratorio="{0}"'.format(id))
-    data = cursor.fetchall()
-    print('los datos: ' ,data)
-    return data[0]
+        if session['admin'] == True:
+            return redirect(url_for('laboratorio.tabla_laboratorios'))
+        else:
+            return redirect(url_for('laboratorio.perfilLab'))

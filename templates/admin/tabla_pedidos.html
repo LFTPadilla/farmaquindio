@@ -1,8 +1,7 @@
+{% extends "admin/base.html" %}
 
-{% extends "admin/base.html" %} 
 
-
-{% block titulo %}Tabla pedidos {% endblock %} 
+{% block titulo %}Tabla pedidos {% endblock %}
 
 {% block contenido %}
 
@@ -15,13 +14,13 @@
   <div class="card-header py-3">
     <h4 style="text-align:center;" class="m-0 font-weight-bold text-primary">Listado</h4>
     <a style="float: right;" href="{{url_for('pedido.add_pedido') }}" class="btn btn-success btn-circle">
-        <i class="fas fa-check"></i>
-      </a>
-    
+      <i class="fas fa-check"></i>
+    </a>
+
   </div>
   <div class="card-body">
-   <div class="table-responsive" >
-      <table  style="text-align:center;" class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+    <div class="table-responsive">
+      <table style="text-align:center;" class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
         <thead>
           <tr>
             <th>idPedido</th>
@@ -31,25 +30,29 @@
             <th>Acciones</th>
           </tr>
         </thead>
-         
+
         <tbody>
-        {% for pedido in pedidos %}
+          {% for pedido in pedidos %}
           <tr>
             <th>{{pedido[0]}}</th>
             <th>{{pedido[1]}} {% if pedido[2] %}{{pedido[2]}}{% endif%}</th>
             <th>{{pedido[3]}}</th>
             <th>{{pedido[4]}}</th>
-            <th >
-               <a href="{{url_for('pedido.pedidoid',id=pedido[0]) }}" class="btn btn-primary btn-icon-split">
+            <th>
+              <a href="{{url_for('pedido.pedidoid',id=pedido[0]) }}" class="btn btn-primary btn-icon-split">
                 <span class="icon text-white-50">
                   <i class="fas fa-flag"></i>
                 </span>
-                <span class="text"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Editar</font></font></span>
+                <span class="text">
+                  <font style="vertical-align: inherit;">
+                    <font style="vertical-align: inherit;">Editar</font>
+                  </font>
+                </span>
               </a>
 
-                <a href="{{url_for('pedido.delete_pedido',id=pedido[0]) }}" class="btn btn-danger btn-circle btn-lg">
-                    <i class="fas fa-trash"></i>
-                 </a>
+              <a href="{{url_for('pedido.delete_pedido',id=pedido[0]) }}" class="btn btn-danger btn-circle btn-lg">
+                <i class="fas fa-trash"></i>
+              </a>
             </th>
           </tr>
           {% endfor %}
