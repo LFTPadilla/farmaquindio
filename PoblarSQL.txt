@@ -105,6 +105,15 @@ INSERT INTO `Venta` (`idVenta`, `fecha`, `valor`, `Cliente_idCliente`, `Empleado
 (46, '2019-07-28', 89000, '001', '29197693'),
 (47, '2019-07-28', 51000, '002', '29197693'),
 (48, '2019-07-28', 12000, '003', '29197693'),
+
+(72, '2019-08-11', 32000, '004', '29197693'),
+(73, '2019-08-11', 21000, '005', '29197693'),
+(74, '2019-08-11', 12000, '006', '29197693'),
+(75, '2019-08-11', 65000, '007', '29197693'),
+(76, '2019-08-11', 51000, '008', '29197693'),
+(77, '2019-08-11', 51000, '009', '29197693'),
+
+
 (49, '2019-09-18', 32000, '004', '29197693'),
 (50, '2019-09-18', 21000, '005', '29197693'),
 (51, '2019-09-18', 12000, '006', '29197693'),
@@ -187,21 +196,6 @@ INSERT INTO `ProductoLaboratorio` ( `idProductoLaboratorio`,`costo`, `Producto_i
 
 
 INSERT INTO `Pedido` (`fechaCompra`, `valor`, `Empleado_cedula`) VALUES
-('2018-01-01',36000,'1094977266');
-
-INSERT INTO `Pedido` (`fechaCompra`, `valor`, `Empleado_cedula`) VALUES
-('2019-06-11',85600,'7529305');
-
-INSERT INTO `Pedido` (`fechaCompra`, `valor`, `Empleado_cedula`) VALUES
-('2019-10-24',98560,'7529305');
-
-INSERT INTO `Pedido` (`fechaCompra`, `valor`, `Empleado_cedula`) VALUES
-('2019-10-15',756300,'1094999999');
-
-INSERT INTO `Pedido` (`fechaCompra`, `valor`, `Empleado_cedula`) VALUES
-('2019-08-15',867000,'29197693');
-
-INSERT INTO `Pedido` (`fechaCompra`, `valor`, `Empleado_cedula`) VALUES
-('2019-09-15',650000,'29197693');
+('2018-01-01',3600,'1094977266');
 
 
