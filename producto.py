@@ -3,18 +3,6 @@ from flask import Flask, render_template, request, redirect, url_for, flash,Blue
 producto = Blueprint('producto',__name__)
 from app import mysql,session
 
-
-
-# productos
-@producto.route('/productos')
-def productos():
-    cur = app.mysql.connection.cursor()
-    cur.execute('SELECT * FROM producto ')
-    data = cur.fetchall()
-    return render_template('admin/productos.html', productos=data)
-
-
-@producto.route('/perfilLab', defaults={'id': None})
 @producto.route('/perfilPro/<id>')
 def perfilPro(id):
     if not 'admin' in session:
@@ -43,8 +31,8 @@ def perfilPro(id):
             else:
                 return render_template('empleado/home.html',session = app.session, error="No tiene los permisos para acceder a esta página")
             
-@producto.route('/edit_perfil',methods=['POST'])
-def edit_perfilPro():
+@producto.route('/edit_producto',methods=['POST'])
+def edit_producto():
     if not 'admin' in session:
         err = "Por favor ingrese para poder continuar."
         return redirect(url_for('login',error=err))
@@ -55,17 +43,17 @@ def edit_perfilPro():
                 UPDATE Producto
                 SET nombre ='{0}', descripcion='{1}'
                 WHERE idproducto='{2}';
-                """.format(request.form['nombre'],request.form['descripcion'],request.form['idproducto'])
+                """.format(request.form['nombre'],request.form['descripcion'],request.form['idProducto'])
                 cur = mysql.connection.cursor()
                 cur.execute(consulta)
                 mysql.connection.commit()
-                return redirect(url_for('producto.tabla_producto'))
+                return redirect(url_for('producto.tabla_productos'))
             else:
                 return render_template('empleado/home.html',session = session, error="No recibió nada para editar")
         else:
             return render_template('empleado/home.html',session = session, error="No tiene los permisos para acceder a esta página")
 
-@producto.route('/tabla_clientes')
+@producto.route('/tabla_productos')
 def tabla_productos():
     if not 'admin' in session:
         err = "Por favor ingrese para poder continuar."
@@ -104,13 +92,6 @@ def add_producto():
 
 
 
-@producto.route('/edit_producto/<id>')
-def edit_producto(id):
-    cur = mysql.connection.cursor()
-    cur.execute('SELECT * FROM Producto WHERE idproducto = {0}'.format(id))
-    data = cur.fetchall()
-    return render_template('edit_producto.html', producto=data[0])
-
 
 @producto.route('/delete_producto/<string:id>')
 def delete_producto(id):
@@ -119,7 +100,7 @@ def delete_producto(id):
         err = "Por favor ingrese para poder continuar."
         return redirect(url_for('login', error=err))
     else:
-        if request.method == 'POST':
+        if session['admin'] == True:
             cursor = app.mysql.connection.cursor()
             cursor.execute(
                 'DELETE FROM Producto WHERE idProducto = {0}' .format(id))
