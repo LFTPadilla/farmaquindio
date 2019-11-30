@@ -20,7 +20,7 @@
                     <h6 class="m-0 font-weight-bold text-primary">Datos básicos</h6>
                 </div>
                 <div class="card-body">
-                    <form action="{{url_for('producto.edit_producto',id=producto[0])}}" method="POST">
+                    <form action="{{url_for('producto.edit_producto')}}" method="POST">
                         <div class="form-group row">
                             <label for="staticEmail" class="col-sm-5 col-form-label">Nombre del producto</label>
                             <div class="col-sm-6">
@@ -31,8 +31,10 @@
                         <div class="form-group row">
                             <label for="staticEmail" class="col-sm-5 col-form-label">Descripcion del producto</label>
                             <div class="col-sm-6">
-                                <input class="form-control" id="direccion" name="descripcion" type="text"
+                                <input class="form-control" id="descripcion" name="descripcion" type="text"
                                     value="{{producto.descripcion}}" readonly />
+                                    <input id="idProducto" name="idProducto" type="hidden"
+                                    value="{{producto.idProducto}}" />
                             </div>
                         </div>
 

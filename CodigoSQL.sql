@@ -115,7 +115,7 @@ DROP TABLE IF EXISTS `farmaquindiodb`.`Producto` ;
 CREATE TABLE IF NOT EXISTS `farmaquindiodb`.`Producto` (
   `idProducto` INT NOT NULL AUTO_INCREMENT,
   `nombre` VARCHAR(45) NULL,
-  `descripción` VARCHAR(255) NULL,
+  `descripcion` VARCHAR(255) NULL,
   `TipoProducto_idTipoProducto` INT NULL,
   PRIMARY KEY (`idProducto`),
   INDEX `fk_Producto_TipoProducto1_idx` (`TipoProducto_idTipoProducto` ASC),
