@@ -157,7 +157,7 @@ CREATE TABLE IF NOT EXISTS `farmaquindiodb`.`ProductoLaboratorio` (
   CONSTRAINT `fk_ProductoLaboratorio_Producto1`
     FOREIGN KEY (`Producto_idProducto`)
     REFERENCES `farmaquindiodb`.`Producto` (`idProducto`)
-    ON DELETE NO ACTION
+    ON DELETE CASCADE
     ON UPDATE NO ACTION,
   CONSTRAINT `fk_ProductoLaboratorio_Laboratorio1`
     FOREIGN KEY (`Laboratorio_idLaboratorio`)
@@ -203,7 +203,7 @@ CREATE TABLE IF NOT EXISTS `farmaquindiodb`.`telefonoLaboratorio` (
   CONSTRAINT `fk_telefonoLaboratorio_Laboratorio1`
     FOREIGN KEY (`Laboratorio_idLaboratorio`)
     REFERENCES `farmaquindiodb`.`Laboratorio` (`idLaboratorio`)
-    ON DELETE NO ACTION
+    ON DELETE CASCADE
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
 
@@ -244,12 +244,12 @@ CREATE TABLE IF NOT EXISTS `farmaquindiodb`.`DetallePedido` (
   CONSTRAINT `fk_DetallePedido_ProductoLaboratorio1`
     FOREIGN KEY (`ProductoLaboratorio_idProductoLaboratorio`)
     REFERENCES `farmaquindiodb`.`ProductoLaboratorio` (`idProductoLaboratorio`)
-    ON DELETE CASCADE
+    ON DELETE NO ACTION
     ON UPDATE NO ACTION,
   CONSTRAINT `fk_DetallePedido_Pedido1`
     FOREIGN KEY (`Pedido_idPedido`)
     REFERENCES `farmaquindiodb`.`Pedido` (`idPedido`)
-    ON DELETE NO ACTION
+    ON DELETE CASCADE
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
 
@@ -266,7 +266,7 @@ CREATE TABLE IF NOT EXISTS `farmaquindiodb`.`telefonoEmpleado` (
   CONSTRAINT `fk_telefonoEmpleado_Empleado1`
     FOREIGN KEY (`Empleado_cedula`)
     REFERENCES `farmaquindiodb`.`Empleado` (`cedula`)
-    ON DELETE NO ACTION
+    ON DELETE CASCADE
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
 
@@ -318,7 +318,7 @@ CREATE TABLE IF NOT EXISTS `farmaquindiodb`.`DevolucionDetalle` (
   CONSTRAINT `fk_DevolucionDetalle_DetallePedido1`
     FOREIGN KEY (`DetallePedido_idDetallePedido`)
     REFERENCES `farmaquindiodb`.`DetallePedido` (`idDetallePedido`)
-    ON DELETE NO ACTION
+    ON DELETE CASCADE
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
 

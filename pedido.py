@@ -32,19 +32,31 @@ def pedidoid(id):
         return redirect(url_for('login',error=err))
     else:
         if session['admin'] == True:
+            print("ENTROOOOOOOOOOOOOOOO")
             if id != None:
-                cli={}
+                pedido={}
+                detallesPedido = []
                 cur = mysql.connection.cursor()
-                cur.execute('SELECT * FROM Pedido WHERE idPedido="{0}"'.format(id))
+                consulta = """
+                SELECT em.primerNombre,em.primerApellido, pe.fechaCompra,pe.valor FROM Pedido pe
+                INNER JOIN Empleado em ON pe.Empleado_cedula = em.cedula
+                WHERE idPedido={0} """.format(id)
+                cur.execute(consulta)
                 data = cur.fetchall()
                 print(data)
                 if len(data)>0:
                     data = data[0]
-                    cli['idPedido'] = data[0]
-                    cli['primerNombre'] = data[1]
-                    cli['segundoNombre'] = data[2]
+                    pedido['nombreEmpleado'] = data[0] +" "+ data[1]
+                    pedido['fecha'] = data[2]
+                    pedido['valor'] = data[3]
+
+                    cur.execute('SELECT * FROM DetallePedido WHERE Pedido_idPedido="{0}"'.format(id))
+                    data = cur.fetchall()
+                    print(data)
+                    for detalle in data:
+                        print(detalle)
                     
-                    return render_template('admin/edit_pedido.html',session = session,pedido=cli)
+                    return render_template('admin/perfilPedido.html',session = session,pedido=pedido)
             else:
                 return redirect(url_for('pedido.tabla_pedidos'))
         else:

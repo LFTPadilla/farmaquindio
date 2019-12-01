@@ -21,7 +21,7 @@
                 <label for="staticEmail" class="col-sm-3 col-form-label">Empleado</label>
                 <div class="col-sm-9">
                     <input class="form-control" id="empleado" name="nombreEmpleado" type="text"
-                        value="{{session.primerNombre}} {{session.segundoNombre}}" readonly />
+                        value="{{pedido.nombreEmpleado}} "  />
                     <input class="form-control" name="cedula" type="hidden" value="{{session.cedula}}" />
                 </div>
             </div>
@@ -29,13 +29,13 @@
                 <div class="col-md-6">
                     <div class="form-group">
                         <label for="fecha">Fecha de realización</label>
-                        <input class="form-control" id="fecha" name="fecha" type="text" readonly />
+                        <input class="form-control" id="fecha" value="{{pedido.fecha}}" name="fecha" type="text"  />
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="form-group">
                         <label for="valor">Valor total del pedido</label>
-                        <input class="form-control" id="valorTotalPedido" name="valorTotalPedido" type="text" readonly />
+                        <input class="form-control" id="valorTotalPedido" value="{{pedido.valor}}" name="valorTotalPedido" type="text"  />
                     </div>
                 </div>
             </div>
