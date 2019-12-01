@@ -24,21 +24,26 @@
             <canvas id="myAreaChart"></canvas>
           </div>
           <hr>
-          Styling for the area chart can be found in the <code>/js/demo/chart-area-demo.js</code> file.
+          Mostrar por mes el valor de las ventas realizadas durante todo el año <br>
+          <code>for i in range(12): <br>
+              consulta = "SELECT SUM(valor) FROM `Venta` WHERE fecha BETWEEN '2019-"+str(i+1)+"-01' AND '2019-"+str(i+1)+"-31'"</code> 
         </div>
       </div>
 
       <!-- Bar Chart -->
       <div class="card shadow mb-4">
         <div class="card-header py-3">
-          <h6 class="m-0 font-weight-bold text-primary">Bar Chart</h6>
+          <h6 class="m-0 font-weight-bold text-primary">Reporte por empleado el valor en ventas </h6>
         </div>
         <div class="card-body">
           <div class="chart-bar">
             <canvas id="myBarChart"></canvas>
           </div>
           <hr>
-          Styling for the bar chart can be found in the <code>/js/demo/chart-bar-demo.js</code> file.
+          Mostrar por empleado el valor en ventas realizadas en el mes.
+          <br>
+          <code>for i in range(12): <br> 
+              consulta = "SELECT SUM(valor) FROM `Venta` WHERE fecha BETWEEN '2019-"+str(i+1)+"-01' AND '2019-"+str(i+1)+"-31'"</code> 
         </div>
       </div>
 
@@ -49,7 +54,7 @@
       <div class="card shadow mb-4">
         <!-- Card Header - Dropdown -->
         <div class="card-header py-3">
-          <h6 class="m-0 font-weight-bold text-primary">Donut Chart</h6>
+          <h6 class="m-0 font-weight-bold text-primary">Reporte de ventas de productos por tipo</h6>
         </div>
         <!-- Card Body -->
         <div class="card-body">
@@ -57,7 +62,14 @@
             <canvas id="myPieChart"></canvas>
           </div>
           <hr>
-          Styling for the donut chart can be found in the <code>/js/demo/chart-pie-demo.js</code> file.
+          Mostrar por tipo de producto la cantidad de productos vendidos durante el año. <br>
+          <code>
+            SELECT pro.TipoProducto_idTipoProducto,SUM(cantidad) as suma FROM DetalleVenta de<br>
+            INNER JOIN ProductoLaboratorio prolab ON de.ProductoLaboratorio_idProductoLaboratorio = prolab.idProductoLaboratorio<br>
+            INNER JOIN Producto pro ON pro.idProducto = prolab.idProductoLaboratorio<br>
+            INNER JOIN Venta ve ON ve.idVenta = de.Venta_idVenta<br>
+            WHERE ve.fecha BETWEEN '2019-01-01' AND '2019-12-31'<br>
+            GROUP BY pro.TipoProducto_idTipoProducto</code>
         </div>
       </div>
     </div>
@@ -73,8 +85,6 @@
 <script src="{{ url_for('static',filename='vendor/chart.js/Chart.min.js')}}"></script>
 
 <!-- Page level custom scripts -->
-
-<script src="{{ url_for('static',filename='js/demo/chart-pie-demo.js')}}"></script>
 
 <script>
 // Set new default font family and font color to mimic Bootstrap's default styling
@@ -194,6 +204,57 @@ var myBarChart = new Chart(ctx, {
 });
 
 </script> 
+
+
+
+
+
+<!--- CIRCULITOOOOO!-->
+<script>
+// Set new default font family and font color to mimic Bootstrap's default styling
+Chart.defaults.global.defaultFontFamily = 'Nunito', '-apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
+Chart.defaults.global.defaultFontColor = '#858796';
+
+// Pie Chart Example
+var ctx = document.getElementById("myPieChart");
+var myPieChart = new Chart(ctx, {
+  type: 'doughnut',
+  data: {
+    labels: ["Medicamento", "Medicamento Especial", "Producto Variado"],
+    datasets: [{
+      data: {{reporteTipo}},
+      backgroundColor: ['#4e73df', '#1cc88a', '#36b9cc'],
+      hoverBackgroundColor: ['#2e59d9', '#17a673', '#2c9faf'],
+      hoverBorderColor: "rgba(234, 236, 244, 1)",
+    }],
+  },
+  options: {
+    maintainAspectRatio: false,
+    tooltips: {
+      backgroundColor: "rgb(255,255,255)",
+      bodyFontColor: "#858796",
+      borderColor: '#dddfeb',
+      borderWidth: 1,
+      xPadding: 15,
+      yPadding: 15,
+      displayColors: false,
+      caretPadding: 10,
+    },
+    legend: {
+      display: false
+    },
+    cutoutPercentage: 80,
+  },
+});
+
+
+</script>
+
+
+
+
+
+
 
 <script>
 // Set new default font family and font color to mimic Bootstrap's default styling

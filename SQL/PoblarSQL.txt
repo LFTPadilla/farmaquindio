@@ -140,23 +140,6 @@ INSERT INTO `Venta` (`idVenta`, `fecha`, `valor`, `Cliente_idCliente`, `Empleado
 (71, '2019-12-18', 6000, '004', '1094999999');
 
 
-INSERT INTO `detalleventa` (`cantidad`, `Venta_idVenta`, `ProductoLaboratorio_idProductoLaboratorio`) VALUES
-(13, 29, 9),
-(8, 36, 16),
-(12, 37, 39),
-(43, 56, 24),
-(5, 56, 29),
-(44, 57, 22),
-(8, 58, 20),
-(6, 67, 6),
-(12, 68, 38),
-(4, 69, 8),
-(1, 69, 11),
-(4, 69, 31),
-(2, 70, 1),
-(2, 70, 5),
-(3, 71, 8),
-(10, 77, 18);
 
 INSERT INTO `Laboratorio` (`idLaboratorio`, `nombre`, `direccion`) VALUES
 (123, 'Laboratorios S.A', 'Cra 15 #4-5'),
@@ -214,3 +197,20 @@ INSERT INTO `ProductoLaboratorio` ( `idProductoLaboratorio`,`costo`, `Producto_i
 
 
 
+INSERT INTO `detalleventa` (`cantidad`, `Venta_idVenta`, `ProductoLaboratorio_idProductoLaboratorio`) VALUES
+(13, 29, 9),
+(8, 36, 16),
+(12, 37, 39),
+(43, 56, 24),
+(5, 56, 29),
+(44, 57, 22),
+(8, 58, 20),
+(6, 67, 6),
+(12, 68, 38),
+(4, 69, 8),
+(1, 69, 11),
+(4, 69, 31),
+(2, 70, 1),
+(2, 70, 5),
+(3, 71, 8),
+(10, 77, 18);
