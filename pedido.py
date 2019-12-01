@@ -6,6 +6,7 @@ from app import mysql,session
 #pedidos
 @pedido.route('/tabla_pedidos')
 def tabla_pedidos():
+    print("rutass")
     if not 'admin' in session:
         err = "Por favor ingrese para poder continuar."
         return redirect(url_for('login',error=err))

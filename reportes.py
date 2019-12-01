@@ -1,4 +1,25 @@
-from flask import Flask, render_template, request, redirect, url_for, flash,Blueprint,session
-reportes = Blueprint('reportes',__name__)
-from app import mysql,session
+from app import mysql, session
+from flask import Flask, render_template, request, redirect, url_for, flash, Blueprint, session
+reportes = Blueprint('reportes', __name__)
 
+# reporte productos devueltos
+reportes.route('/productos_devueltos')
+def productos_devueltos():
+    print("entra reporte")
+    if not 'admin' in session:
+        err = "Por favor ingrese para poder continuar."
+        return redirect(url_for('login', error=err))
+    else:
+        if session['admin'] == True:
+   
+            cur = mysql.connection.cursor()
+            cur.execute("""
+            SELECT idPedido, em.primerNombre,em.segundoNombre,pe.fechaCompra,pe.valor FROM Pedido pe
+            INNER JOIN Empleado em ON pe.Empleado_cedula = em.cedula
+            """)
+            data = cur.fetchall()
+
+            return render_template('admin/productos_devueltos.html',session = session,pedidos=data)
+
+        else:
+            return render_template('empleado/home.html', session=session, error="No tiene los permisos para acceder a esta página")
