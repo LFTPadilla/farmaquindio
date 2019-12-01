@@ -16,10 +16,54 @@ def productos_devueltos():
             cur.execute("""
             SELECT idPedido, em.primerNombre,em.segundoNombre,pe.fechaCompra,pe.valor FROM Pedido pe
             INNER JOIN Empleado em ON pe.Empleado_cedula = em.cedula
-            """)
+            SELECT """)
             data = cur.fetchall()
 
-            return render_template('admin/productos_devueltos.html',session = session,pedidos=data)
+            return render_template('admin/productos_devueltos.html',session = session,productos=data)
+
+        else:
+            return render_template('empleado/home.html', session=session, error="No tiene los permisos para acceder a esta página")
+
+# reporte productos pedidos
+reportes.route('/productos_pedidos')
+def productos_pedidos():
+    print("entra reporte")
+    if not 'admin' in session:
+        err = "Por favor ingrese para poder continuar."
+        return redirect(url_for('login', error=err))
+    else:
+        if session['admin'] == True:
+   
+            cur = mysql.connection.cursor()
+            cur.execute("""
+            SELECT idPedido, em.primerNombre,em.segundoNombre,pe.fechaCompra,pe.valor FROM Pedido pe
+            INNER JOIN Empleado em ON pe.Empleado_cedula = em.cedula
+            SELECT """)
+            data = cur.fetchall()
+
+            return render_template('admin/productos_pedidos.html',session = session,pedidos=data)
+
+        else:
+            return render_template('empleado/home.html', session=session, error="No tiene los permisos para acceder a esta página")
+
+# reporte compras clientes
+reportes.route('/clientes_compras')
+def clientes_compras():
+    print("entra reporte")
+    if not 'admin' in session:
+        err = "Por favor ingrese para poder continuar."
+        return redirect(url_for('login', error=err))
+    else:
+        if session['admin'] == True:
+   
+            cur = mysql.connection.cursor()
+            cur.execute("""
+            SELECT idPedido, em.primerNombre,em.segundoNombre,pe.fechaCompra,pe.valor FROM Pedido pe
+            INNER JOIN Empleado em ON pe.Empleado_cedula = em.cedula
+            SELECT """)
+            data = cur.fetchall()
+
+            return render_template('admin/clientes_compras.html',session = session,clientes=data)
 
         else:
             return render_template('empleado/home.html', session=session, error="No tiene los permisos para acceder a esta página")
