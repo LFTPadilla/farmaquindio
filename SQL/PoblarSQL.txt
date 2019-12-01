@@ -196,6 +196,14 @@ INSERT INTO `ProductoLaboratorio` ( `idProductoLaboratorio`,`costo`, `Producto_i
 
 
 INSERT INTO `Pedido` (`fechaCompra`, `valor`, `Empleado_cedula`) VALUES
-('2018-01-01',3600,'1094977266');
+('2018-01-01',36000,'1094977266');
+INSERT INTO `Pedido` (`fechaCompra`, `valor`, `Empleado_cedula`) VALUES
+('2018-01-01',98000,'1094999999');
+INSERT INTO `Pedido` (`fechaCompra`, `valor`, `Empleado_cedula`) VALUES
+('2018-01-01',780500,'29197693');
+INSERT INTO `Pedido` (`fechaCompra`, `valor`, `Empleado_cedula`) VALUES
+('2018-01-01',565000,'7529305');
+
+
 
 
