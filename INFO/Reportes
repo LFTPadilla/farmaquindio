@@ -1,0 +1,14 @@
+Reportes graficos:
+
+1. Mostrar por mes el valor de las ventas realizadas durante todo el año
+2. Mostrar por tipo de producto la cantidad de productos vendidos durante el año.
+3. Mostrar por empleado la cantidad de ventas realizadas el mes.
+
+Reportes texto:
+
+- Listar los 5 primeros empleados con más valor en ventas realizadas en el mes
+- listar los productos más vendidos del mes
+- listar los productos próximos a cumplir su fecha de vencimiento
+- listar los productos que no se han vendido en el último mes del tipo medicamentos
+- listar por producto la cantidad de veces que éste ha sido devuelto en todo un año, además a esto mostrar solo los primeros 2 productos de cada mes del año.
+- 

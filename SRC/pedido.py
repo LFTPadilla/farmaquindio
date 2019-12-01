@@ -62,8 +62,8 @@ def edit_pedido():
                 consulta = """
                 UPDATE Pedido
                 SET primerNombre ='{0}', segundoNombre='{1}', primerApellido='{2}',segundoApellido='{3}'
-                WHERE idpedido='{4}';
-                """.format(request.form['primerNombre'],request.form['segundoNombre'],request.form['primerApellido'],request.form['segundoApellido'],request.form['idpedido'])
+                WHERE idPedido='{4}';
+                """.format(request.form['primerNombre'],request.form['segundoNombre'],request.form['primerApellido'],request.form['segundoApellido'],request.form['idPedido'])
                 cur = mysql.connection.cursor()
                 cur.execute(consulta)
                 mysql.connection.commit()
