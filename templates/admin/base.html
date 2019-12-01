@@ -9,7 +9,7 @@
   <link href="{{ url_for('static',filename='css/sb-admin-2.min.css') }}" rel="stylesheet">
   <link href="{{ url_for('static',filename='vendor/fontawesome-free/css/all.min.css') }}" rel="stylesheet"
     type="text/css">
-  
+
   <!-- Custom fonts for this template-->
   <link
     href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
@@ -102,22 +102,66 @@
 
       <!-- Nav Item - Pages Collapse Menu -->
       <li class="nav-item active">
-        <a class="nav-link" href="#" data-toggle="collapse" data-target="#collapsePages" aria-expanded="true"
-          aria-controls="collapsePages">
+
+        <a class="nav-link" href="#" data-toggle="collapse" data-target="#collapsePagesProductos" aria-expanded="true"
+          aria-controls="collapsePagesProductos">
           <i class="fas fa-fw fa-folder"></i>
-          <span>Consultas</span>
+          <span>Reportes Productos</span>
         </a>
-        <div id="collapsePages" class="collapse show" aria-labelledby="headingPages" data-parent="#accordionSidebar">
+
+        <div id="collapsePagesProductos" class="collapse show" aria-labelledby="headingPages"
+          data-parent="#accordionSidebar">
+
+          <div class="bg-white py-2 collapse-inner rounded">
+            <a class="collapse-item" href="register.html">Devoluciones</a>
+            <a class="collapse-item" href="register.html">Pedidos</a>
+            <a class="collapse-item" href="register.html">Próximos a vencer</a>
+            <a class="collapse-item" href="register.html">Los más vendidos</a>
+            <a class="collapse-item" href="register.html">Los menos vendidos</a>
+          </div>
+
+        </div>
+
+        <a class="nav-link" href="#" data-toggle="collapse" data-target="#collapsePagesEmpleados" aria-expanded="true"
+          aria-controls="collapsePagesEmpleados">
+          <i class="fas fa-fw fa-folder"></i>
+          <span>Reportes Empleados</span>
+        </a>
+
+        <div id="collapsePagesEmpleados" class="collapse show" aria-labelledby="headingPages"
+          data-parent="#accordionSidebar">
           <div class="bg-white py-2 collapse-inner rounded">
             <a class="collapse-item" href="login.html">Empleado del mes</a>
-            <a class="collapse-item" href="register.html">Register</a>
-            <a class="collapse-item" href="forgot-password.html">Forgot Password</a>
-            <div class="collapse-divider"></div>
-            <h6 class="collapse-header">Other Pages:</h6>
-            <a class="collapse-item" href="404.html">404 Page</a>
-            <a class="collapse-item active" href="blank.html">Blank Page</a>
           </div>
         </div>
+
+        <a class="nav-link" href="#" data-toggle="collapse" data-target="#collapsePagesClientes" aria-expanded="true"
+          aria-controls="collapsePagesClientes">
+          <i class="fas fa-fw fa-folder"></i>
+          <span>Reportes Clientes</span>
+        </a>
+
+        <div id="collapsePagesClientes" class="collapse show" aria-labelledby="headingPages"
+          data-parent="#accordionSidebar">
+          <div class="bg-white py-2 collapse-inner rounded">
+            <a class="collapse-item" href="login.html">Compras realizadas</a>
+          </div>
+        </div>
+
+        <a class="nav-link" href="#" data-toggle="collapse" data-target="#collapsePages2" aria-expanded="true"
+          aria-controls="collapsePages2">
+          <i class="fas fa-fw fa-folder"></i>
+          <span>Opciones adicionales</span>
+        </a>
+
+        <div id="collapsePages2" class="collapse show" aria-labelledby="headingPages" data-parent="#accordionSidebar">
+          <div class="bg-white py-2 collapse-inner rounded">
+            <a class="collapse-item" href="register.html">Register</a>
+            <a class="collapse-item" href="forgot-password.html">Forgot Password</a>
+            <a class="collapse-item" href="404.html">404 Page</a>
+          </div>
+        </div>
+
       </li>
 
       <!-- Nav Item - Charts -->
@@ -200,7 +244,8 @@
             <li class="nav-item dropdown no-arrow">
               <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-toggle="dropdown"
                 aria-haspopup="true" aria-expanded="false">
-                <span class="mr-2 d-none d-lg-inline text-gray-600 small">Administrador: {{session.nombreCompleto}}</span>
+                <span class="mr-2 d-none d-lg-inline text-gray-600 small">Administrador:
+                  {{session.nombreCompleto}}</span>
                 <img class="img-profile rounded-circle" src="{{url_for('static',filename='img/logo-empleado.png') }}">
               </a>
               <!-- Dropdown - User Information -->

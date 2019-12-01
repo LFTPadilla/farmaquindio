@@ -22,6 +22,7 @@ from venta import venta as venta_blueprint
 from pedido import pedido as pedido_blueprint
 from producto import producto as producto_blueprint
 from devolucion import devolucion as devolucion_blueprint
+from reportes import reportes as reportes_blueprint
 
 app.register_blueprint(cliente_blueprint)
 app.register_blueprint(laboratorio_blueprint)
@@ -30,6 +31,7 @@ app.register_blueprint(venta_blueprint)
 app.register_blueprint(pedido_blueprint)
 app.register_blueprint(producto_blueprint)
 app.register_blueprint(devolucion_blueprint)
+app.register_blueprint(reportes_blueprint)
 
 @app.route('/',methods=['POST','GET'])
 def home():
