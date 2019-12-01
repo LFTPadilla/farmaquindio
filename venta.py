@@ -152,3 +152,6 @@ def edit_detalle_venta(id):
     cur.execute('SELECT * FROM Venta WHERE idventa = {0}'.format(id))
     data = cur.fetchall()
     return render_template('edit-venta.html', venta=data[0])
+
+#@venta.route('/reporte_empleadoMes/<id>')
+#def reporte_empleadoMes(id):
