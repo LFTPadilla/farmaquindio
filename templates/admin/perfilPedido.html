@@ -17,7 +17,7 @@
         <h4 class="m-0 font-weight-bold text-primary">Datos del pedido</h4>
     </div>
     <div class="card-body">
-        <form action="{{url_for('pedido.edit_pedido')}}" method="post">
+        <form action="{{url_for('pedido.edit_pedido')}}/{{idPed}}" method="post">
             <div class="form-group row">
                 <label for="staticEmail" class="col-sm-3 col-form-label">Empleado</label>
                 <div class="col-sm-9">
@@ -56,6 +56,7 @@
                                     <th>Valor</th>
                                     <th>Cantidad</th>
                                     <th>Valor total</th>
+                                    <th> - </th>
                                 </tr>
                             </thead>
 
@@ -63,13 +64,19 @@
                                 
                                     {% for prod in detallePedido %}
 
-                                    <tr>
+                                    <tr id="fila{{5}}">
                                         <td>{{prod[0]}}</td>
                                         <td>{{prod[1]}}</td>" 
                                         <td><p id='valor{{prod[5]}}'>{{prod[2]}}</p></td>" 
                                         <td ><input type='number' id='cant{{prod[5]}}' name='cant{{prod[5]}}' onchange='cambioCantidad({{prod[5]}})' class='form-control col-md-3' style='text-align: center;display: inline-block;' value='{{prod[3]}}'></td>" 
                                         <td><p id='valorTotal{{prod[5]}}'></p> 
                                             <input type='hidden'  value='{{prod[4]}}' name='contadorProducto{{prod[5]}}' >
+                                        <td>
+                                            <button type="button" id="filaProducto{{prod[5]}}" onclick="eliminarFila(this)"
+                                                class="btn btn-danger btn-circle btn-lg">
+                                                <i class="fas fa-trash"></i>
+                                            </button >
+                                        </td>
                                     </tr>
 
                                     {% endfor %}
@@ -192,6 +199,7 @@
             +"<td ><input type='number' id='cant"+contador+"' name='cant"+contador+"' onchange='cambioCantidad("+contador+")' class='form-control col-md-3' style='text-align: center;display: inline-block;' value='1'></td>" 
             +"<td><p id='valorTotal"+contador+"'> " + valor + " </p> " 
             + " <input type='hidden'  value='" + idProductoLaboratorio + "' name='contadorProducto"+contador+"' >"
+            + "<td> <button type='button' id='filaProducto"+contador+"' onclick='eliminarFila(this)' class='btn btn-danger btn-circle btn-lg'>   <i class='fas fa-trash'></i></button ></td>"
            +"</tr>";
         
         let btn = document.createElement("TR");
@@ -223,6 +231,11 @@
         let btn = document.createElement("TR");
         btn.innerHTML = fila;
         document.getElementById("tableDetallePedido").appendChild(btn);
+    }
+
+    function eliminarFila(row) {
+        var d = row.parentNode.parentNode.rowIndex;
+        document.getElementById('tableDetallePedido').deleteRow(d);
     }
 
 </script>

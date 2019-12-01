@@ -52,7 +52,7 @@ def home():
             cur = mysql.connection.cursor()
             cur.execute(consulta)
             data = cur.fetchall()
-            print(data)
+            
             empleados = []
             empleadosVentas= []
             maxi =0
@@ -81,11 +81,7 @@ def reporteTipoDetalleProducto():
     cur = mysql.connection.cursor()
     cur.execute(consulta)
     data = cur.fetchall()
-
-    if data[0][0]!=None:
-        medicamentos = data[0][0]
-    else:
-        medicamentos = '0'
+    print(data)
 
 def reporteVentasMensuales():
     ventas=[]
@@ -124,7 +120,7 @@ def login():
             session['segundoApellido'] = data[4]
             
 
-            if request.form['email'] == 'felipe@gmail.com' or request.form['email'] == 'maria@gmail.com':
+            if request.form['email'] == 'felipe@gmail.com' or request.form['email'] == 'maria@gmail.com' or request.form['email'] == 'fabio@gmail.com':
                 session['admin'] = True
             else:
                 session['admin'] = False
