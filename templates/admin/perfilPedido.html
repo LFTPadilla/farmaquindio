@@ -5,9 +5,10 @@
 {% block contenido %}
 
 <!-- Page Heading -->
-<h1 class="h3 mb-2 text-gray-800">Nuevo pedido</h1>
+<h1 class="h3 mb-2 text-gray-800">Editar pedido</h1>
 <p class="mb-4">
-    En esta area podrá agregar un nuevo pedido
+    En esta area podrá editar un pedido. Tenga en cuenta que los datos del nombre del empreado se setearan por el perfil que tenga la cuenta abierta y
+    se cambiará la fecha por la actua,
 </p>
 
 <!-- DataTales Example -->
@@ -16,12 +17,12 @@
         <h4 class="m-0 font-weight-bold text-primary">Datos del pedido</h4>
     </div>
     <div class="card-body">
-        <form action="{{url_for('pedido.add_pedido')}}" method="post">
+        <form action="{{url_for('pedido.edit_pedido')}}" method="post">
             <div class="form-group row">
                 <label for="staticEmail" class="col-sm-3 col-form-label">Empleado</label>
                 <div class="col-sm-9">
                     <input class="form-control" id="empleado" name="nombreEmpleado" type="text"
-                        value="{{pedido.nombreEmpleado}} "  />
+                        value="{{pedido.nombreEmpleado}} " readonly />
                     <input class="form-control" name="cedula" type="hidden" value="{{session.cedula}}" />
                 </div>
             </div>
@@ -29,13 +30,13 @@
                 <div class="col-md-6">
                     <div class="form-group">
                         <label for="fecha">Fecha de realización</label>
-                        <input class="form-control" id="fecha" value="{{pedido.fecha}}" name="fecha" type="text"  />
+                        <input class="form-control" id="fecha" value="{{pedido.fecha}}" name="fecha" type="text" readonly />
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="form-group">
                         <label for="valor">Valor total del pedido</label>
-                        <input class="form-control" id="valorTotalPedido" value="{{pedido.valor}}" name="valorTotalPedido" type="text"  />
+                        <input class="form-control" id="valorTotalPedido" value="{{pedido.valor}}" name="valorTotalPedido" type="text"  readonly/>
                     </div>
                 </div>
             </div>
@@ -59,6 +60,19 @@
                             </thead>
 
                             <tbody>
+                                
+                                    {% for prod in detallePedido %}
+
+                                    <tr>
+                                        <td>{{prod[0]}}</td>
+                                        <td>{{prod[1]}}</td>" 
+                                        <td><p id='valor{{prod[5]}}'>{{prod[2]}}</p></td>" 
+                                        <td ><input type='number' id='cant{{prod[5]}}' name='cant{{prod[5]}}' onchange='cambioCantidad({{prod[5]}})' class='form-control col-md-3' style='text-align: center;display: inline-block;' value='{{prod[3]}}'></td>" 
+                                        <td><p id='valorTotal{{prod[5]}}'></p> 
+                                            <input type='hidden'  value='{{prod[4]}}' name='contadorProducto{{prod[5]}}' >
+                                    </tr>
+
+                                    {% endfor %}
 
 
                             </tbody>
@@ -73,7 +87,7 @@
                 </span>
                 <span class="text">
                     <font style="vertical-align: inherit;">
-                        <font style="vertical-align: inherit;">Guardar</font>
+                        <font style="vertical-align: inherit;">Editar</font>
                     </font>
                 </span>
             </button>
@@ -162,9 +176,14 @@
 {% block codeJS%}
 
 <script>
-    let contador = 0;
+    let contador = {{conta}};
     let f = new Date();
     document.getElementById("fecha").value = f.getFullYear() + "/" +  (f.getMonth() + 1)  + "/" + f.getDate() +" "+f.getHours() +":" + f.getMinutes() +":" + f.getSeconds();
+    
+    for (let index = 1; index <= contador; index++) {
+        cambioCantidad(index);
+    }
+
 
     function agregarProd(nombreProd,fechaVen,valor,idProductoLaboratorio) {
         contador +=1;
