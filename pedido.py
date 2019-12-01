@@ -45,18 +45,53 @@ def pedidoid(id):
                 data = cur.fetchall()
                 print(data)
                 if len(data)>0:
+
+
+                    consulta = """
+                    SELECT pro.nombre,lab.nombre,prolab.costo,prolab.fechaVencimiento,prolab.presentacion,prolab.idProductoLaboratorio
+                    FROM ProductoLaboratorio prolab
+                    INNER JOIN Producto pro ON prolab.Producto_idProducto = pro.idProducto
+                    INNER JOIN Laboratorio lab ON prolab.Laboratorio_idLaboratorio = lab.idLaboratorio
+                    """
+                    cur.execute(consulta)
+                    proLab = cur.fetchall()
+                    
                     data = data[0]
                     pedido['nombreEmpleado'] = data[0] +" "+ data[1]
                     pedido['fecha'] = data[2]
                     pedido['valor'] = data[3]
-
-                    cur.execute('SELECT * FROM DetallePedido WHERE Pedido_idPedido="{0}"'.format(id))
+                    consulta = """
+                    SELECT pro.nombre,prolab.presentacion,prolab.fechaVencimiento,prolab.costo,de.cantidad,prolab.idProductoLaboratorio
+                    FROM DetallePedido de
+                    INNER JOIN ProductoLaboratorio prolab ON prolab.idProductoLaboratorio = de.ProductoLaboratorio_idProductoLaboratorio
+                    INNER JOIN Producto pro ON prolab.Producto_idProducto = pro.idProducto
+                    INNER JOIN Laboratorio lab ON prolab.Laboratorio_idLaboratorio = lab.idLaboratorio
+                    WHERE Pedido_idPedido="{0}"
+                    """.format(id)
+                    cur.execute(consulta)
                     data = cur.fetchall()
-                    print(data)
-                    for detalle in data:
-                        print(detalle)
+                    detalles = []
+                    cont = 0 
+                    for detPed in data:
+                        cont+=1
+                        d = []
+                        d.append(detPed[0]+" "+detPed[1])
+                        d.append(detPed[2])
+                        d.append(detPed[3])
+                        d.append(detPed[4])
+                        d.append(detPed[5])
+                        d.append(cont)
+                        
+                        detalles.append(d)
+                        #detalles['nombre'+str(cont)] = detPed[0]+" "+detPed[3]
+                        #detalles['costo'+str(cont) ] =  detPed[1]
+                        #detalles['cantidad'+str(cont) ] =  detPed[4]
+                        #detalles['fechaVencimiento'+str(cont) ] =  detPed[2]
+
+                    print("DETALLEESS ",detalles)
+             
                     
-                    return render_template('admin/perfilPedido.html',session = session,pedido=pedido)
+                    return render_template('admin/perfilPedido.html',session = session,pedido=pedido,productosLab=proLab,detallePedido=detalles,conta =cont)
             else:
                 return redirect(url_for('pedido.tabla_pedidos'))
         else:
@@ -71,6 +106,40 @@ def edit_pedido():
     else:
         if session['admin'] == True:
             if request.method == 'POST':
+                
+                 cedula = request.form['cedula']
+                fecha = request.form['fecha']
+                valorPedido = request.form['valorTotalPedido']
+
+                cur = mysql.connection.cursor()
+                
+                consulta = """
+                INSERT INTO `Pedido` (`idPedido`, `fechaCompra`, `valor`, `Empleado_cedula`) VALUES
+                (NULL,'{0}', '{1}', '{2}'); """.format(fecha,valorPedido,cedula)
+                cur.execute(consulta)
+                mysql.connection.commit()
+
+                
+                consulta="SELECT idPedido FROM Pedido ORDER BY idPedido DESC LIMIT 1"
+                cur.execute(consulta)
+                idPe = cur.fetchall()[0][0]
+                
+
+                print(request.form)
+                filas = int(request.form['contadorFilas'])
+                for i in range(1,filas+1):
+                    idProd = request.form['contadorProducto'+str(i)]
+                    cantidad = request.form['cant'+str(i)]
+                    
+                    consulta = """
+                    INSERT INTO `DetallePedido` (`cantidad`, `Pedido_idPedido`, `ProductoLaboratorio_idProductoLaboratorio`) VALUES
+                    ({0}, '{1}', '{2}')""".format(cantidad,idPe,idProd)
+                    cur.execute(consulta)
+                    mysql.connection.commit()
+
+                return redirect(url_for('pedido.tabla_pedidos'))
+
+
                 consulta = """
                 UPDATE Pedido
                 SET primerNombre ='{0}', segundoNombre='{1}', primerApellido='{2}',segundoApellido='{3}'
