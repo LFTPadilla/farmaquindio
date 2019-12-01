@@ -1,10 +1,10 @@
 {% if session.admin %}
-  {% extends "admin/base.html" %} 
+{% extends "admin/base.html" %}
 {% endif %}
 
 {% if not session.admin %}
 
-{% extends "empleado/base.html" %} 
+{% extends "empleado/base.html" %}
 
 {% endif %}
 
@@ -21,8 +21,12 @@
 <div class="card shadow mb-4">
   <div class="card-header py-3">
     <h4 style="text-align:center;" class="m-0 font-weight-bold text-primary">Listado</h4>
-    <a style="float: right;" href="{{url_for('producto.add_producto') }}" class="btn btn-success btn-circle">
-      <i class="fas fa-check"></i>
+    <a style="float: right;" href="{{url_for('producto.add_producto') }}" class="btn btn-success">
+      <span class="text">
+        <font style="vertical-align: inherit;">
+          <font style="vertical-align: inherit;">Crear un nuevo producto</font>
+        </font>
+      </span>
     </a>
 
   </div>
@@ -56,7 +60,8 @@
                 </span>
               </a>
 
-              <a href="{{url_for('producto.delete_producto',id=producto[0]) }}" class="btn btn-danger btn-circle btn-lg">
+              <a href="{{url_for('producto.delete_producto',id=producto[0]) }}"
+                class="btn btn-danger btn-circle btn-lg">
                 <i class="fas fa-trash"></i>
               </a>
             </th>

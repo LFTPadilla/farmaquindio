@@ -3,8 +3,6 @@ cliente = Blueprint('cliente',__name__)
 from app import mysql,session
 
 
-
-
 @cliente.route('/perfil/<id>')
 def perfil(id):
     if not 'admin' in session:

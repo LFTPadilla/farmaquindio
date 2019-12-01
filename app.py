@@ -15,7 +15,6 @@ mysql = MySQL(app)
 
 app.secret_key = 'mysecretkey'
 
-
 from cliente import cliente as cliente_blueprint
 from laboratorio import laboratorio as laboratorio_blueprint
 from empleado import empleado as empleado_blueprint

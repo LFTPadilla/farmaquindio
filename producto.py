@@ -1,4 +1,3 @@
-import app
 from flask import Flask, render_template, request, redirect, url_for, flash,Blueprint
 producto = Blueprint('producto',__name__)
 from app import mysql,session
@@ -9,12 +8,12 @@ def perfilPro(id):
         err = "Por favor ingrese para poder continuar."
         return redirect(url_for('login',error=err))
     else:
-        if app.session['admin'] == True:
+        if session['admin'] == True:
 
             if id != None:
                 print("Entron 3")
                 pro={}
-                cur = app.mysql.connection.cursor()
+                cur = mysql.connection.cursor()
                 cur.execute('SELECT * FROM Producto WHERE idProducto="{0}"'.format(id))
                 data = cur.fetchall()
                 print(data)
@@ -23,11 +22,11 @@ def perfilPro(id):
                     pro['idProducto'] = data[0]
                     pro['nombre'] = data[1]
                     pro['descripcion'] = data[2]
-                    return render_template('admin/edit_producto.html',session = app.session,producto=pro)
+                    return render_template('admin/edit_producto.html',session = session,producto=pro)
                 else:
-                    return render_template('admin/tabla_productos.html',session = app.session,producto=pro)
+                    return render_template('admin/tabla_productos.html',session = session,producto=pro)
         else:
-            return render_template('empleado/home.html',session = app.session, error="No tiene los permisos para acceder a esta página")
+            return render_template('empleado/home.html',session = session, error="No tiene los permisos para acceder a esta página")
             
 @producto.route('/edit_producto',methods=['POST'])
 def edit_producto():
@@ -95,15 +94,15 @@ def add_producto():
 @producto.route('/delete_producto/<string:id>')
 def delete_producto(id):
     print("entro delete pro")
-    if not 'admin' in app.session:
+    if not 'admin' in session:
         err = "Por favor ingrese para poder continuar."
         return redirect(url_for('login', error=err))
     else:
         if session['admin'] == True:
-            cursor = app.mysql.connection.cursor()
+            cursor = mysql.connection.cursor()
             cursor.execute(
                 'DELETE FROM Producto WHERE idProducto = {0}' .format(id))
-            app.mysql.connection.commit()
+            mysql.connection.commit()
             
             return redirect(url_for('producto.tabla_productos'))
 
