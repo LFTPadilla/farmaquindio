@@ -107,7 +107,7 @@ def edit_pedido():
         if session['admin'] == True:
             if request.method == 'POST':
                 
-                 cedula = request.form['cedula']
+                cedula = request.form['cedula']
                 fecha = request.form['fecha']
                 valorPedido = request.form['valorTotalPedido']
 
