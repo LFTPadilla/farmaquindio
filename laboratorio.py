@@ -15,12 +15,6 @@ def tabla_laboratorios():
             cur.execute('SELECT * FROM Laboratorio ')
             data1 = cur.fetchall()
             print('esto es:', data1)
-
-            cur.execute(""" SELECT dp.ProductoLaboratorio_idProductoLaboratorio FROM DetallePedido dp
-            INNER JOIN ProductoLaboratorio pl ON dp.ProductoLaboratorio_idProductoLaboratorio = pl.idProductoLaboratorio """)
-            data = cur.fetchall()
-            print('esto es 2:', data)
-
             return render_template('admin/tabla_laboratorios.html', session=session, laboratorios=data1)
         else:
             return render_template('empleado/home.html', session=session, error="No tiene los permisos para acceder a esta página")
@@ -29,9 +23,13 @@ def tabla_laboratorios():
 def prueba():
     cur = mysql.connection.cursor()
     cur.execute("""
-    SELECT * FROM DetallePedido dp
-            INNER JOIN ProductoLaboratorio pl ON dp.ProductoLaboratorio_idProductoLaboratorio = pl.idProductoLaboratorio """)
+                        SELECT p.nombre, p.descripcion, p.idProducto ,COUNT(dp.ProductoLaboratorio_idProductoLaboratorio) AS Pedidos 
+                        FROM DetallePedido dp
+                        INNER JOIN ProductoLaboratorio pl ON dp.ProductoLaboratorio_idProductoLaboratorio = pl.idProductoLaboratorio 
+                        INNER JOIN Producto p ON pl.idProductoLaboratorio = p.idProducto
+                        GROUP BY p.nombre, p.descripcion, p.idProducto  """)
     data = cur.fetchall()
+    print('esto es 2 :', data)
     return data[0]
 
 

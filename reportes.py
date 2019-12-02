@@ -3,8 +3,7 @@ from flask import Flask, render_template, request, redirect, url_for, flash, Blu
 reportes = Blueprint('reportes', __name__)
 
 
-
-#Reporte Empleado de los tres mejores empleados del mes
+# Reporte Empleado de los tres mejores empleados del mes
 @reportes.route('/productos_mas_vendidos')
 def productos_mas_vendidos():
     print("entra reporte")
@@ -13,7 +12,7 @@ def productos_mas_vendidos():
         return redirect(url_for('login', error=err))
     else:
         if session['admin'] == True:
-   
+
             cur = mysql.connection.cursor()
             cur.execute("""
             SELECT idProducto,nombre, SUM(cantidad) FROM DetalleVenta de
@@ -26,12 +25,12 @@ def productos_mas_vendidos():
             """)
             data = cur.fetchall()
 
-            return render_template('admin/productos_mas_vendidos.html',session = session,productos=data)
+            return render_template('admin/productos_mas_vendidos.html', session=session, productos=data)
 
         else:
             return render_template('empleado/home.html', session=session, error="No tiene los permisos para acceder a esta página")
 
-#Reporte Empleado de los tres mejores empleados del mes
+# Reporte Empleado de los tres mejores empleados del mes
 @reportes.route('/empleado_del_mes')
 def empleado_del_mes():
     print("entra reporte")
@@ -40,7 +39,7 @@ def empleado_del_mes():
         return redirect(url_for('login', error=err))
     else:
         if session['admin'] == True:
-   
+
             cur = mysql.connection.cursor()
             cur.execute("""
             SELECT idProducto,nombre, SUM(cantidad) FROM DetalleVenta de
@@ -53,12 +52,12 @@ def empleado_del_mes():
             """)
             data = cur.fetchall()
 
-            return render_template('admin/empleado_del_mes.html',session = session,empleados=data)
+            return render_template('admin/empleado_del_mes.html', session=session, empleados=data)
 
         else:
             return render_template('empleado/home.html', session=session, error="No tiene los permisos para acceder a esta página")
 
-#Reporte Empleado de los tres mejores empleados del mes
+# Reporte Empleado de los tres mejores empleados del mes
 @reportes.route('/productos_a_vencer')
 def productos_vencer():
     print("entra reporte")
@@ -67,7 +66,7 @@ def productos_vencer():
         return redirect(url_for('login', error=err))
     else:
         if session['admin'] == True:
-   
+
             cur = mysql.connection.cursor()
             cur.execute("""
             SELECT idProducto,nombre,prolab.fechaVencimiento FROM Producto pro
@@ -77,45 +76,13 @@ def productos_vencer():
             """)
             data = cur.fetchall()
 
-            return render_template('admin/productos_a_vencer.html',session = session,productos=data)
+            return render_template('admin/productos_a_vencer.html', session=session, productos=data)
 
         else:
             return render_template('empleado/home.html', session=session, error="No tiene los permisos para acceder a esta página")
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-#REPORTES ALEJANDRA CAICEDO ----------------------------------------------------------------------------------------
+# REPORTES ALEJANDRA CAICEDO ----------------------------------------------------------------------------------------
 
 # reporte productos devueltos
 @reportes.route('/productos_devueltos')
@@ -129,10 +96,9 @@ def productos_devueltos():
 
             cur = mysql.connection.cursor()
             cur.execute("""
-            SELECT idPedido, em.primerNombre,em.segundoNombre,pe.fechaCompra,pe.valor FROM Pedido pe
-            INNER JOIN Empleado em ON pe.Empleado_cedula = em.cedula
-            SELECT """)
+                         """)
             data = cur.fetchall()
+            print('esto es :', data)
 
             return render_template('admin/productos_devueltos.html', session=session, productos=data)
 
@@ -141,9 +107,7 @@ def productos_devueltos():
 
 
 # reporte productos pedidos
-reportes.route('/productos_pedidos')
-
-
+@reportes.route('/productos_pedidos')
 def productos_pedidos():
     print("entra reporte")
     if not 'admin' in session:
@@ -154,12 +118,16 @@ def productos_pedidos():
 
             cur = mysql.connection.cursor()
             cur.execute("""
-            SELECT * FROM DetallePedido dp
-            INNER JOIN ProductoLaboratorio pl ON dp.ProductoLaboratorio_idProductoLaboratorio = pl.idProductoLaboratorio """)
+                        SELECT p.nombre, p.descripcion, p.idProducto ,COUNT(dp.ProductoLaboratorio_idProductoLaboratorio) AS Pedidos 
+                        FROM DetallePedido dp
+                        INNER JOIN ProductoLaboratorio pl ON dp.ProductoLaboratorio_idProductoLaboratorio = pl.idProductoLaboratorio 
+                        INNER JOIN Producto p ON pl.idProductoLaboratorio = p.idProducto
+                        GROUP BY p.nombre, p.descripcion, p.idProducto
+                        ORDER BY Pedidos ASC LIMIT 10""")
             data = cur.fetchall()
-            print(data)
+            print('esto es :', data)
 
-            return render_template('admin/productos_pedidos.html', session=session, pedidos=data)
+            return render_template('admin/productos_pedidos.html', session=session, productos=data)
 
         else:
             return render_template('empleado/home.html', session=session, error="No tiene los permisos para acceder a esta página")
@@ -187,4 +155,3 @@ def clientes_compras():
 
         else:
             return render_template('empleado/home.html', session=session, error="No tiene los permisos para acceder a esta página")
-

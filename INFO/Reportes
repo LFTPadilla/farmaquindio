@@ -36,4 +36,12 @@ ORDER BY prolab.fechaVencimiento  ASC
 - listar por producto la cantidad de veces que éste ha sido devuelto en todo un año, además a esto mostrar
  solo los primeros 2 productos de cada mes del año.
 - mostrar en orden ascendente los clientes que compraron más productos en los meses de Julio a Noviembre
+
+
 - mostrar los primeros 10 productos que con menos frecuencia se han pedido a los laboratorios.
+SELECT p.nombre, p.descripcion, p.idProducto ,COUNT(dp.ProductoLaboratorio_idProductoLaboratorio) AS Pedidos 
+FROM DetallePedido dp
+INNER JOIN ProductoLaboratorio pl ON dp.ProductoLaboratorio_idProductoLaboratorio = pl.idProductoLaboratorio 
+INNER JOIN Producto p ON pl.idProductoLaboratorio = p.idProducto
+GROUP BY p.nombre, p.descripcion, p.idProducto
+ORDER BY Pedidos ASC LIMIT 10

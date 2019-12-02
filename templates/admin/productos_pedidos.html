@@ -19,14 +19,22 @@
             <table style="text-align:center;" class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
                 <thead>
                     <tr>
-                        <th>Codigo</th>
+                        <th>Código Producto</th>
                         <th>Nombre</th>
-                        <th>Direccion</th>
+                        <th>Descripcion</th>
+                        <th>Cantidad de veces pedido</th>
                     </tr>
                 </thead>
 
                 <tbody>
-
+                    {% for producto in productos %}
+                    <tr>
+                        <th>{{producto[2]}}</th>
+                        <th>{{producto[0]}}</th>
+                        <th>{{producto[1]}}</th>
+                        <th>{{producto[3]}}</th>
+                    </tr>
+                    {% endfor %}
                 </tbody>
             </table>
         </div>
