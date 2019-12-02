@@ -52,7 +52,7 @@ def home():
             cur = mysql.connection.cursor()
             cur.execute(consulta)
             data = cur.fetchall()
-            print(data)
+            
             empleados = []
             empleadosVentas= []
             maxi =0
@@ -62,30 +62,34 @@ def home():
                 num = float(emp[2])
                 if num > maxi:
                     maxi = num
-            print(empleados, empleadosVentas)
+            
             ventas = reporteVentasMensuales()
+            detallePro = reporteTipoDetalleProducto()
+            print(detallePro)
             return render_template('admin/home.html',session = session,error = error,ventas=ventas,
-            empleadosReporte=empleados,empleadosVentasReporte=empleadosVentas,maximaVenta=maxi)
+            empleadosReporte=empleados,empleadosVentasReporte=empleadosVentas,maximaVenta=maxi,reporteTipo = detallePro)
         else:
             return render_template('empleado/home.html',session = session,error = error)
 
 
 def reporteTipoDetalleProducto():
     consulta = """
-    SELECT tipo.nombre,SUM(cantidad) FROM DetalleVenta de
+    SELECT pro.TipoProducto_idTipoProducto,SUM(cantidad) as suma FROM DetalleVenta de
     INNER JOIN ProductoLaboratorio prolab ON de.ProductoLaboratorio_idProductoLaboratorio = prolab.idProductoLaboratorio
     INNER JOIN Producto pro ON pro.idProducto = prolab.idProductoLaboratorio
-    INNER JOIN TipoProducto tipo ON tipo.idTipoProducto = pro.idProducto
-    GROUP BY tipo.nombre;
+    INNER JOIN Venta ve ON ve.idVenta = de.Venta_idVenta
+    WHERE ve.fecha BETWEEN '2019-01-01' AND '2019-12-31'
+    GROUP BY pro.TipoProducto_idTipoProducto
     """
     cur = mysql.connection.cursor()
     cur.execute(consulta)
     data = cur.fetchall()
-
-    if data[0][0]!=None:
-        medicamentos = data[0][0]
-    else:
-        medicamentos = '0'
+    r = []
+    for d in data:
+        r.append(int(d[1]))
+    
+    return r
+    
 
 def reporteVentasMensuales():
     ventas=[]
@@ -124,7 +128,7 @@ def login():
             session['segundoApellido'] = data[4]
             
 
-            if request.form['email'] == 'felipe@gmail.com' or request.form['email'] == 'maria@gmail.com':
+            if request.form['email'] == 'felipe@gmail.com' or request.form['email'] == 'maria@gmail.com' or request.form['email'] == 'fabio@gmail.com':
                 session['admin'] = True
             else:
                 session['admin'] = False

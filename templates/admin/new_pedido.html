@@ -55,6 +55,7 @@
                                     <th>Valor</th>
                                     <th>Cantidad</th>
                                     <th>Valor total</th>
+                                    <th> - </th>
                                 </tr>
                             </thead>
 
@@ -171,8 +172,9 @@
         let fila = "<tr>" + "<td>" + nombreProd + "</td>" + "<td>" + fechaVen + "</td>" 
             + "<td><p id='valor"+contador+"'>"+valor+"</p></td>" 
             +"<td ><input type='number' id='cant"+contador+"' name='cant"+contador+"' onchange='cambioCantidad("+contador+")' class='form-control col-md-3' style='text-align: center;display: inline-block;' value='1'></td>" 
-            +"<td><p id='valorTotal"+contador+"'> " + valor + " </p> " 
+            +"<td><p id='valorTotal"+contador+"'> " + valor + " </p> </td>" 
             + " <input type='hidden'  value='" + idProductoLaboratorio + "' name='contadorProducto"+contador+"' >"
+            + "<td> <button type='button' id='filaProducto"+contador+"' onclick='eliminarFila(this)' class='btn btn-danger btn-circle btn-lg'>   <i class='fas fa-trash'></i></button ></td>"
            +"</tr>";
         
         let btn = document.createElement("TR");
@@ -180,6 +182,11 @@
         btn.innerHTML = fila;
         document.getElementById("tableDetallePedido").appendChild(btn);
         cambioValorTotalPedido();
+    }
+
+    function eliminarFila(row) {
+        var d = row.parentNode.parentNode.rowIndex;
+        document.getElementById('tableDetallePedido').deleteRow(d);
     }
 
     function cambioCantidad(cont) {

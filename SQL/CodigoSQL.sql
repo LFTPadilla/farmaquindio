@@ -215,7 +215,7 @@ DROP TABLE IF EXISTS `farmaquindiodb`.`Pedido` ;
 
 CREATE TABLE IF NOT EXISTS `farmaquindiodb`.`Pedido` (
   `idPedido` INT NOT NULL AUTO_INCREMENT,
-  `fechaCompra` DATE NULL,
+  `fechaCompra` DATETIME NULL,
   `valor` DOUBLE NULL,
   `Empleado_cedula` VARCHAR(25) NOT NULL,
   PRIMARY KEY (`idPedido`),

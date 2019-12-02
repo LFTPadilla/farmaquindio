@@ -6,7 +6,7 @@ from app import mysql,session
 #pedidos
 @pedido.route('/tabla_pedidos')
 def tabla_pedidos():
-    print("rutass")
+    
     if not 'admin' in session:
         err = "Por favor ingrese para poder continuar."
         return redirect(url_for('login',error=err))
@@ -15,7 +15,7 @@ def tabla_pedidos():
             cur = mysql.connection.cursor()
             cur.execute("""
             SELECT idPedido, em.primerNombre,em.segundoNombre,pe.fechaCompra,pe.valor FROM Pedido pe
-            INNER JOIN Empleado em ON pe.Empleado_cedula = em.cedula
+            INNER JOIN Empleado em ON pe.Empleado_cedula = em.cedula ORDER BY pe.fechaCompra
             """)
             data = cur.fetchall()
 
@@ -33,10 +33,10 @@ def pedidoid(id):
         return redirect(url_for('login',error=err))
     else:
         if session['admin'] == True:
-            print("ENTROOOOOOOOOOOOOOOO")
+            
             if id != None:
                 pedido={}
-                detallesPedido = []
+
                 cur = mysql.connection.cursor()
                 consulta = """
                 SELECT em.primerNombre,em.primerApellido, pe.fechaCompra,pe.valor FROM Pedido pe
@@ -44,7 +44,7 @@ def pedidoid(id):
                 WHERE idPedido={0} """.format(id)
                 cur.execute(consulta)
                 data = cur.fetchall()
-                print(data)
+                
                 if len(data)>0:
 
 
@@ -89,66 +89,65 @@ def pedidoid(id):
                         #detalles['cantidad'+str(cont) ] =  detPed[4]
                         #detalles['fechaVencimiento'+str(cont) ] =  detPed[2]
 
-                    print("DETALLEESS ",detalles)
+                    
              
                     
-                    return render_template('admin/perfilPedido.html',session = session,pedido=pedido,productosLab=proLab,detallePedido=detalles,conta =cont)
+                    return render_template('admin/perfilPedido.html',session = session,pedido=pedido,productosLab=proLab,detallePedido=detalles,conta =cont,idPed=id)
             else:
                 return redirect(url_for('pedido.tabla_pedidos'))
         else:
             return render_template('empleado/home.html',session = session, error="No tiene los permisos para acceder a esta página")
 
-            
-@pedido.route('/edit_perfil',methods=['POST'])
-def edit_pedido():
+
+@pedido.route('/edit_perfil',defaults={'id': None})            
+@pedido.route('/edit_perfil/<id>',methods=['POST'])
+def edit_pedido(id):
     if not 'admin' in session:
         err = "Por favor ingrese para poder continuar."
         return redirect(url_for('login',error=err))
     else:
         if session['admin'] == True:
             if request.method == 'POST':
-                
+                cur = mysql.connection.cursor()
+
                 cedula = request.form['cedula']
                 fecha = request.form['fecha']
                 valorPedido = request.form['valorTotalPedido']
 
-                cur = mysql.connection.cursor()
+                consulta = """DELETE pe,de 
+                FROM pedido pe 
+                LEFT JOIN DetallePedido de 
+                    ON pe.idPedido = de.Pedido_idPedido
+                WHERE pe.idPedido ={0} """.format(id)
+                cur.execute(consulta)
+                mysql.connection.commit()
                 
                 consulta = """
                 INSERT INTO `Pedido` (`idPedido`, `fechaCompra`, `valor`, `Empleado_cedula`) VALUES
                 (NULL,'{0}', '{1}', '{2}'); """.format(fecha,valorPedido,cedula)
                 cur.execute(consulta)
                 mysql.connection.commit()
-
                 
                 consulta="SELECT idPedido FROM Pedido ORDER BY idPedido DESC LIMIT 1"
                 cur.execute(consulta)
                 idPe = cur.fetchall()[0][0]
                 
+                
+                
 
-                print(request.form)
+                
                 filas = int(request.form['contadorFilas'])
                 for i in range(1,filas+1):
-                    idProd = request.form['contadorProducto'+str(i)]
-                    cantidad = request.form['cant'+str(i)]
-                    
-                    consulta = """
-                    INSERT INTO `DetallePedido` (`cantidad`, `Pedido_idPedido`, `ProductoLaboratorio_idProductoLaboratorio`) VALUES
-                    ({0}, '{1}', '{2}')""".format(cantidad,idPe,idProd)
-                    cur.execute(consulta)
-                    mysql.connection.commit()
+                    if 'contadorProducto'+str(i) in request.form:
+                        idProd = request.form['contadorProducto'+str(i)]
+                        cantidad = request.form['cant'+str(i)]
+                        
+                        consulta = """
+                        INSERT INTO `DetallePedido` (`cantidad`, `Pedido_idPedido`, `ProductoLaboratorio_idProductoLaboratorio`) VALUES
+                        ({0}, '{1}', '{2}')""".format(cantidad,idPe,idProd)
+                        cur.execute(consulta)
+                        mysql.connection.commit()
 
-                return redirect(url_for('pedido.tabla_pedidos'))
-
-
-                consulta = """
-                UPDATE Pedido
-                SET primerNombre ='{0}', segundoNombre='{1}', primerApellido='{2}',segundoApellido='{3}'
-                WHERE idPedido='{4}';
-                """.format(request.form['primerNombre'],request.form['segundoNombre'],request.form['primerApellido'],request.form['segundoApellido'],request.form['idPedido'])
-                cur = mysql.connection.cursor()
-                cur.execute(consulta)
-                mysql.connection.commit()
                 return redirect(url_for('pedido.tabla_pedidos'))
             else:
                 return render_template('empleado/home.html',session = session, error="No recibió nada para editar")
@@ -182,17 +181,19 @@ def add_pedido():
                 idPe = cur.fetchall()[0][0]
                 
 
-                print(request.form)
+                
                 filas = int(request.form['contadorFilas'])
-                for i in range(1,filas+1):
-                    idProd = request.form['contadorProducto'+str(i)]
-                    cantidad = request.form['cant'+str(i)]
-                    
-                    consulta = """
-                    INSERT INTO `DetallePedido` (`cantidad`, `Pedido_idPedido`, `ProductoLaboratorio_idProductoLaboratorio`) VALUES
-                    ({0}, '{1}', '{2}')""".format(cantidad,idPe,idProd)
-                    cur.execute(consulta)
-                    mysql.connection.commit()
+                for i in range(1,filas+1):                    
+                    if 'contadorProducto'+str(i) in request.form:
+                        idProd = request.form['contadorProducto'+str(i)]
+                        cantidad = request.form['cant'+str(i)]
+                        
+                        consulta = """
+                        INSERT INTO `DetallePedido` (`cantidad`, `Pedido_idPedido`, `ProductoLaboratorio_idProductoLaboratorio`) VALUES
+                        ({0}, '{1}', '{2}')""".format(cantidad,idPe,idProd)
+                        
+                        cur.execute(consulta)
+                        mysql.connection.commit()
 
                 return redirect(url_for('pedido.tabla_pedidos'))
             else:
@@ -205,7 +206,7 @@ def add_pedido():
                 """
                 cur.execute(consulta)
                 data = cur.fetchall()
-                print(data)
+                
                 return render_template('admin/new_pedido.html',session = session,productosLab=data)
         else:
             return render_template('empleado/home.html',session = session, error="No tiene los permisos para acceder a esta página")
