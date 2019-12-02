@@ -5,6 +5,33 @@ reportes = Blueprint('reportes', __name__)
 
 
 #Reporte Empleado de los tres mejores empleados del mes
+@reportes.route('/productos_mas_vendidos')
+def productos_mas_vendidos():
+    print("entra reporte")
+    if not 'admin' in session:
+        err = "Por favor ingrese para poder continuar."
+        return redirect(url_for('login', error=err))
+    else:
+        if session['admin'] == True:
+   
+            cur = mysql.connection.cursor()
+            cur.execute("""
+            SELECT idProducto,nombre, SUM(cantidad) FROM DetalleVenta de
+            INNER JOIN productolaboratorio prolab ON prolab.Producto_idProducto = de.ProductoLaboratorio_idProductoLaboratorio
+            INNER JOIN producto pro ON pro.idProducto = prolab.Producto_idProducto
+            INNER JOIN venta ve ON ve.idVenta = de.Venta_idVenta
+            WHERE ve.fecha BETWEEN '2019-12-01' AND '2019-12-31'
+            GROUP BY idProducto,nombre
+            ORDER BY SUM(cantidad) DESC
+            """)
+            data = cur.fetchall()
+
+            return render_template('admin/productos_mas_vendidos.html',session = session,productos=data)
+
+        else:
+            return render_template('empleado/home.html', session=session, error="No tiene los permisos para acceder a esta página")
+
+#Reporte Empleado de los tres mejores empleados del mes
 @reportes.route('/empleado_del_mes')
 def empleado_del_mes():
     print("entra reporte")
@@ -16,11 +43,13 @@ def empleado_del_mes():
    
             cur = mysql.connection.cursor()
             cur.execute("""
-            SELECT em.cedula,em.primerNombre, em.primerApellido,SUM(valor)  FROM empleado em
-            INNER JOIN venta ve ON ve.Empleado_cedula = em.cedula
+            SELECT idProducto,nombre, SUM(cantidad) FROM DetalleVenta de
+            INNER JOIN productolaboratorio prolab ON prolab.Producto_idProducto = de.ProductoLaboratorio_idProductoLaboratorio
+            INNER JOIN producto pro ON pro.idProducto = prolab.Producto_idProducto
+            INNER JOIN venta ve ON ve.idVenta = de.Venta_idVenta
             WHERE ve.fecha BETWEEN '2019-01-01' AND '2019-01-31'
-            GROUP BY em.cedula,em.primerNombre, em.primerApellido
-            ORDER BY SUM(valor) DESC LIMIT 3
+            GROUP BY idProducto,nombre
+            ORDER BY SUM(cantidad) DESC
             """)
             data = cur.fetchall()
 
@@ -29,7 +58,64 @@ def empleado_del_mes():
         else:
             return render_template('empleado/home.html', session=session, error="No tiene los permisos para acceder a esta página")
 
+#Reporte Empleado de los tres mejores empleados del mes
+@reportes.route('/productos_a_vencer')
+def productos_vencer():
+    print("entra reporte")
+    if not 'admin' in session:
+        err = "Por favor ingrese para poder continuar."
+        return redirect(url_for('login', error=err))
+    else:
+        if session['admin'] == True:
+   
+            cur = mysql.connection.cursor()
+            cur.execute("""
+            SELECT idProducto,nombre,prolab.fechaVencimiento FROM Producto pro
+            INNER JOIN ProductoLaboratorio prolab ON pro.idProducto = prolab.Producto_idProducto
+            WHERE prolab.fechaVencimiento BETWEEN '2019-12-01' AND '2019-12-31'
+            ORDER BY prolab.fechaVencimiento  ASC
+            """)
+            data = cur.fetchall()
 
+            return render_template('admin/productos_a_vencer.html',session = session,productos=data)
+
+        else:
+            return render_template('empleado/home.html', session=session, error="No tiene los permisos para acceder a esta página")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#REPORTES ALEJANDRA CAICEDO ----------------------------------------------------------------------------------------
 
 # reporte productos devueltos
 @reportes.route('/productos_devueltos')
