@@ -42,8 +42,9 @@
           <hr>
           Mostrar por empleado el valor en ventas realizadas en el mes.
           <br>
-          <code>for i in range(12): <br> 
-              consulta = "SELECT SUM(valor) FROM `Venta` WHERE fecha BETWEEN '2019-"+str(i+1)+"-01' AND '2019-"+str(i+1)+"-31'"</code> 
+          <code>SELECT em.primerNombre,em.primerApellido,SUM(valor) FROM Empleado em 
+            INNER JOIN Venta ve ON em.cedula = ve.Empleado_cedula 
+            GROUP BY em.cedula</code> 
         </div>
       </div>
 

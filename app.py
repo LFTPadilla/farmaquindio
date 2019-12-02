@@ -22,7 +22,7 @@ from venta import venta as venta_blueprint
 from producto import producto as producto_blueprint
 from devolucion import devolucion as devolucion_blueprint
 from reportes import reportes as reportes_blueprint
-from pedido import pedido as pedido_blueprin
+from pedido import pedido as pedido_blueprint
 
 app.register_blueprint(cliente_blueprint)
 app.register_blueprint(laboratorio_blueprint)
@@ -31,7 +31,7 @@ app.register_blueprint(venta_blueprint)
 app.register_blueprint(producto_blueprint)
 app.register_blueprint(devolucion_blueprint)
 app.register_blueprint(reportes_blueprint)
-app.register_blueprint(pedido_blueprin)
+app.register_blueprint(pedido_blueprint)
 
 @app.route('/',methods=['POST','GET'])
 def home():
@@ -113,12 +113,11 @@ def login():
     if request.method == 'POST':
         cur = mysql.connection.cursor()
         consulta = 'SELECT * FROM Empleado WHERE email="{0}" AND password="{1}"'.format(request.form['email'],request.form['password'])
-        
         cur.execute(consulta)
         data = cur.fetchall()
         
         if len(data)>0:
-            data = data[0]
+            data = data[0]  
             session['email'] = data[5]
             session['nombreCompleto'] = data[1] +" "+ data[2] +" "+  data[3] +" "+data[4]
             session['cedula'] = data[0]    

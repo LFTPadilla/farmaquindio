@@ -6,9 +6,31 @@ Reportes graficos:
 
 Reportes texto:
 
-- Listar los 5 primeros empleados con más valor en ventas realizadas en el mes
+- Listar los 3 primeros empleados con más valor en ventas realizadas en el mes
+
+SELECT em.cedula,em.primerNombre, em.primerApellido,SUM(valor)  FROM empleado em
+INNER JOIN venta ve ON ve.Empleado_cedula = em.cedula
+WHERE ve.fecha BETWEEN '2019-01-01' AND '2019-01-31'
+GROUP BY em.cedula,em.primerNombre, em.primerApellido
+ORDER BY SUM(valor) DESC LIMIT 3
+
 - listar los productos más vendidos del mes
+
+SELECT idProducto,nombre, SUM(cantidad) FROM DetalleVenta de
+INNER JOIN productolaboratorio prolab ON prolab.Producto_idProducto = de.ProductoLaboratorio_idProductoLaboratorio
+INNER JOIN producto pro ON pro.idProducto = prolab.Producto_idProducto
+INNER JOIN venta ve ON ve.idVenta = de.Venta_idVenta
+WHERE ve.fecha BETWEEN '2019-01-01' AND '2019-01-31'
+GROUP BY idProducto,nombre
+ORDER BY SUM(cantidad) DESC
+
 - listar los productos próximos a cumplir su fecha de vencimiento
+
+SELECT idProducto,nombre,prolab.fechaVencimiento FROM Producto pro
+INNER JOIN ProductoLaboratorio prolab ON pro.idProducto = prolab.Producto_idProducto
+WHERE prolab.fechaVencimiento BETWEEN '2019-01-01' AND '2019-01-31'
+ORDER BY prolab.fechaVencimiento  ASC
+
 - listar los productos que no se han vendido en el último mes del tipo medicamento
 
 - listar por producto la cantidad de veces que éste ha sido devuelto en todo un año, además a esto mostrar
