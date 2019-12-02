@@ -194,6 +194,17 @@ INSERT INTO `ProductoLaboratorio` ( `idProductoLaboratorio`,`costo`, `Producto_i
 (38, 32000, 11, 1235, '2019-12-08', 'Pastillas 25 mg'),
 (39, 1000,12 , 1235, '2019-12-09', 'Pastillas 25 mg');
 
+INSERT INTO `Pedido` (`fechaCompra`, `valor`, `Empleado_cedula`) VALUES
+('2018-01-01',36000,'1094977266');
+
+INSERT INTO `Pedido` (`fechaCompra`, `valor`, `Empleado_cedula`) VALUES
+('2019-06-11',85600,'7529305');
+
+INSERT INTO `Pedido` (`fechaCompra`, `valor`, `Empleado_cedula`) VALUES
+('2019-10-24',98560,'7529305');
+
+INSERT INTO `Pedido` (`fechaCompra`, `valor`, `Empleado_cedula`) VALUES
+('2019-10-31',670000,'7529305');
 
 
 INSERT INTO `DetallePedido` (`cantidad`, `ProductoLaboratorio_idProductoLaboratorio`, `Pedido_idPedido`) VALUES
