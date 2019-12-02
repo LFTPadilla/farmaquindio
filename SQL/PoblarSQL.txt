@@ -248,7 +248,7 @@ INSERT INTO `DetallePedido` (`cantidad`, `ProductoLaboratorio_idProductoLaborato
 INSERT INTO `DetallePedido` (`cantidad`, `ProductoLaboratorio_idProductoLaboratorio`, `Pedido_idPedido`) VALUES
 (10, 17, 4);
 
-INSERT INTO `detalleventa` (`cantidad`, `Venta_idVenta`, `ProductoLaboratorio_idProductoLaboratorio`) VALUES
+INSERT INTO `DetalleVenta` (`cantidad`, `Venta_idVenta`, `ProductoLaboratorio_idProductoLaboratorio`) VALUES
 (13, 29, 9),
 (8, 36, 16),
 (12, 37, 39),
