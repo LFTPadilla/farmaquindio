@@ -204,6 +204,58 @@ INSERT INTO `Pedido` (`fechaCompra`, `valor`, `Empleado_cedula`) VALUES
 INSERT INTO `Pedido` (`fechaCompra`, `valor`, `Empleado_cedula`) VALUES
 ('2018-01-01',565000,'7529305');
 
+INSERT INTO `DetallePedido` (`cantidad`, `ProductoLaboratorio_idProductoLaboratorio`, `Pedido_idPedido`) VALUES
+(25, 20, 1);
+INSERT INTO `DetallePedido` (`cantidad`, `ProductoLaboratorio_idProductoLaboratorio`, `Pedido_idPedido`) VALUES
+(25, 11, 1);
+INSERT INTO `DetallePedido` (`cantidad`, `ProductoLaboratorio_idProductoLaboratorio`, `Pedido_idPedido`) VALUES
+(25, 10, 1);
+INSERT INTO `DetallePedido` (`cantidad`, `ProductoLaboratorio_idProductoLaboratorio`, `Pedido_idPedido`) VALUES
+(10, 25, 2);
+INSERT INTO `DetallePedido` (`cantidad`, `ProductoLaboratorio_idProductoLaboratorio`, `Pedido_idPedido`) VALUES
+(2, 1, 1);
+INSERT INTO `DetallePedido` (`cantidad`, `ProductoLaboratorio_idProductoLaboratorio`, `Pedido_idPedido`) VALUES
+(15, 39, 2);
+INSERT INTO `DetallePedido` (`cantidad`, `ProductoLaboratorio_idProductoLaboratorio`, `Pedido_idPedido`) VALUES
+(50, 13, 3);
+INSERT INTO `DetallePedido` (`cantidad`, `ProductoLaboratorio_idProductoLaboratorio`, `Pedido_idPedido`) VALUES
+(10, 11, 3);
+INSERT INTO `DetallePedido` (`cantidad`, `ProductoLaboratorio_idProductoLaboratorio`, `Pedido_idPedido`) VALUES
+(12, 13, 1);
+INSERT INTO `DetallePedido` (`cantidad`, `ProductoLaboratorio_idProductoLaboratorio`, `Pedido_idPedido`) VALUES
+(25, 6, 1);
+INSERT INTO `DetallePedido` (`cantidad`, `ProductoLaboratorio_idProductoLaboratorio`, `Pedido_idPedido`) VALUES
+(25, 5, 1);
+INSERT INTO `DetallePedido` (`cantidad`, `ProductoLaboratorio_idProductoLaboratorio`, `Pedido_idPedido`) VALUES
+(10, 25, 3);
+INSERT INTO `DetallePedido` (`cantidad`, `ProductoLaboratorio_idProductoLaboratorio`, `Pedido_idPedido`) VALUES
+(2, 10, 1);
+INSERT INTO `DetallePedido` (`cantidad`, `ProductoLaboratorio_idProductoLaboratorio`, `Pedido_idPedido`) VALUES
+(15, 20, 2);
+INSERT INTO `DetallePedido` (`cantidad`, `ProductoLaboratorio_idProductoLaboratorio`, `Pedido_idPedido`) VALUES
+(50, 15, 2);
+INSERT INTO `DetallePedido` (`cantidad`, `ProductoLaboratorio_idProductoLaboratorio`, `Pedido_idPedido`) VALUES
+(10, 17, 3);
+INSERT INTO `DetallePedido` (`cantidad`, `ProductoLaboratorio_idProductoLaboratorio`, `Pedido_idPedido`) VALUES
+(50, 15, 2);
+INSERT INTO `DetallePedido` (`cantidad`, `ProductoLaboratorio_idProductoLaboratorio`, `Pedido_idPedido`) VALUES
+(10, 17, 4);
+INSERT INTO `DetallePedido` (`cantidad`, `ProductoLaboratorio_idProductoLaboratorio`, `Pedido_idPedido`) VALUES
+(50, 15, 4);
+INSERT INTO `DetallePedido` (`cantidad`, `ProductoLaboratorio_idProductoLaboratorio`, `Pedido_idPedido`) VALUES
+(10, 17, 4);
+
+
+INSERT INTO `Devolucion` (`fecha`, `Empleado_cedula`, `Pedido_idPedido`) VALUES
+('2018-01-25', '1094977266' , 4);
+INSERT INTO `Devolucion` (`fecha`, `Empleado_cedula`, `Pedido_idPedido`) VALUES
+('2018-01-25', '1094977266' , 3);
+INSERT INTO `Devolucion` (`fecha`, `Empleado_cedula`, `Pedido_idPedido`) VALUES
+('2018-01-25', '1094977266' , 2);
+INSERT INTO `Devolucion` (`fecha`, `Empleado_cedula`, `Pedido_idPedido`) VALUES
+('2018-01-25', '1094977266' , 4);
+INSERT INTO `Devolucion` (`fecha`, `Empleado_cedula`, `Pedido_idPedido`) VALUES
+('2018-01-25', '1094977266' , 1);
 
 
 

@@ -13,11 +13,26 @@ def tabla_laboratorios():
         if session['admin'] == True:
             cur = mysql.connection.cursor()
             cur.execute('SELECT * FROM Laboratorio ')
-            data = cur.fetchall()
+            data1 = cur.fetchall()
+            print('esto es:', data1)
 
-            return render_template('admin/tabla_laboratorios.html', session=session, laboratorios=data)
+            cur.execute(""" SELECT dp.ProductoLaboratorio_idProductoLaboratorio FROM DetallePedido dp
+            INNER JOIN ProductoLaboratorio pl ON dp.ProductoLaboratorio_idProductoLaboratorio = pl.idProductoLaboratorio """)
+            data = cur.fetchall()
+            print('esto es 2:', data)
+
+            return render_template('admin/tabla_laboratorios.html', session=session, laboratorios=data1)
         else:
             return render_template('empleado/home.html', session=session, error="No tiene los permisos para acceder a esta página")
+
+
+def prueba():
+    cur = mysql.connection.cursor()
+    cur.execute("""
+    SELECT * FROM DetallePedido dp
+            INNER JOIN ProductoLaboratorio pl ON dp.ProductoLaboratorio_idProductoLaboratorio = pl.idProductoLaboratorio """)
+    data = cur.fetchall()
+    return data[0]
 
 
 @laboratorio.route('/add_laboratorio', methods=['POST', 'GET'])
@@ -81,7 +96,8 @@ def delete_laboratorio(id):
     else:
         if session['admin'] == True:
             cur = mysql.connection.cursor()
-            cur.execute('DELETE FROM Laboratorio WHERE idLaboratorio = {0}'.format(id))
+            cur.execute(
+                'DELETE FROM Laboratorio WHERE idLaboratorio = {0}'.format(id))
             mysql.connection.commit()
             flash("Laboratorio removido correctamente", id)
             return redirect(url_for('laboratorio.tabla_laboratorios'))
