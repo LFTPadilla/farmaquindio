@@ -118,9 +118,9 @@ def productos_pedidos():
 
             cur = mysql.connection.cursor()
             cur.execute("""
-                        SELECT p.nombre, p.descripcion, p.idProducto ,COUNT(dp.ProductoLaboratorio_idProductoLaboratorio) AS Pedidos 
+                        SELECT p.nombre, p.descripcion, p.idProducto ,COUNT(dp.ProductoLaboratorio_idProductoLaboratorio) AS Pedidos
                         FROM DetallePedido dp
-                        INNER JOIN ProductoLaboratorio pl ON dp.ProductoLaboratorio_idProductoLaboratorio = pl.idProductoLaboratorio 
+                        INNER JOIN ProductoLaboratorio pl ON dp.ProductoLaboratorio_idProductoLaboratorio = pl.idProductoLaboratorio
                         INNER JOIN Producto p ON pl.idProductoLaboratorio = p.idProducto
                         GROUP BY p.nombre, p.descripcion, p.idProducto
                         ORDER BY Pedidos ASC LIMIT 10""")
@@ -145,11 +145,15 @@ def clientes_compras():
 
             cur = mysql.connection.cursor()
             cur.execute("""
-            SELECT idPedido, em.primerNombre,em.segundoNombre,pe.fechaCompra,pe.valor FROM Pedido pe
-            INNER JOIN Empleado em ON pe.Empleado_cedula = em.cedula
-            SELECT """)
+                        SELECT c.primerNombre, c.primerApellido, c.idCliente, SUM(dv.cantidad) AS Cantidad
+                        FROM Cliente c
+                        INNER JOIN Venta v ON c.idCliente = v.Cliente_idCliente
+                        INNER JOIN DetalleVenta dv ON v.idVenta = dv.Venta_idVenta
+                        WHERE v.fecha BETWEEN '2019-07-01' AND '2019-11-31'
+                        GROUP BY c.primerNombre, c.primerApellido, c.idCliente
+                        ORDER BY Cantidad ASC """)
             data = cur.fetchall()
-            print(data)
+            print('esto es2 :', data)
 
             return render_template('admin/clientes_compras.html', session=session, clientes=data)
 

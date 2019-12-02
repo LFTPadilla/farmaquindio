@@ -15,6 +15,7 @@ def tabla_laboratorios():
             cur.execute('SELECT * FROM Laboratorio ')
             data1 = cur.fetchall()
             print('esto es:', data1)
+
             return render_template('admin/tabla_laboratorios.html', session=session, laboratorios=data1)
         else:
             return render_template('empleado/home.html', session=session, error="No tiene los permisos para acceder a esta página")

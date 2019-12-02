@@ -19,14 +19,20 @@
             <table style="text-align:center;" class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
                 <thead>
                     <tr>
-                        <th>Codigo</th>
+                        <th>Cedula</th>
                         <th>Nombre</th>
-                        <th>Direccion</th>
+                        <th>Cantidad productos comprados</th>
                     </tr>
                 </thead>
 
                 <tbody>
-
+                    {% for cliente in clientes %}
+                    <tr>
+                        <th>{{cliente[2]}}</th>
+                        <th>{{cliente[0]}} {{cliente[1]}}</th>
+                        <th>{{cliente[3]}}</th>
+                    </tr>
+                    {% endfor %}
                 </tbody>
             </table>
         </div>
