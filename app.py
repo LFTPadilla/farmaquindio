@@ -1,19 +1,18 @@
+import os
 from flask import Flask, render_template, request, redirect, url_for, flash, Blueprint, session
 from flask_mysqldb import MySQL
 
 
 app = Flask(__name__, static_url_path='')
 
-
-# Configuracion de Conexion a BD
-app.config['MYSQL_HOST'] = 'localhost'
-app.config['MYSQL_USER'] = 'root'
-app.config['MYSQL_PASSWORD'] = 'root'
-app.config['MYSQL_PORT'] = 3306
-app.config['MYSQL_DB'] = 'farmaquindiodb'
+app.config['MYSQL_HOST'] = os.environ.get('MYSQL_HOST', 'localhost')
+app.config['MYSQL_USER'] = os.environ.get('MYSQL_USER', 'root')
+app.config['MYSQL_PASSWORD'] = os.environ.get('MYSQL_PASSWORD', '')
+app.config['MYSQL_PORT'] = int(os.environ.get('MYSQL_PORT', 3306))
+app.config['MYSQL_DB'] = os.environ.get('MYSQL_DB', 'farmaquindiodb')
 mysql = MySQL(app)
 
-app.secret_key = 'mysecretkey'
+app.secret_key = os.environ.get('SECRET_KEY', 'change-me')
 
 from cliente import cliente as cliente_blueprint
 from laboratorio import laboratorio as laboratorio_blueprint
